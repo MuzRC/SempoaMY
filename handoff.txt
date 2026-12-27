@@ -10,7 +10,7 @@ SDK           : compileSdk 35 | targetSdk 35 | minSdk 26
 Bahasa UI     : Dwibahasa (Bahasa Melayu Lalai & Bahasa Inggeris, Tukar Terus di UI Utama)
 Tema UI       : Dwi-Tema (Cyber Sapphire Kids Gelap Lalai & Soft Day Cerah)
 Jenis Sempoa  : Soroban (1 Atas, 4 Bawah) & Suanpan (2 Atas, 5 Bawah) — Tukar Bila-Bila Masa di UI Utama
-Status Projek : FASA 4 SELESAI (Sistem In-App Updater Skrin Padam & Auto-Install Anti-Freeze)
+Status Projek : LENGKAP FASA 1–5 (Sedia Untuk Binaan Release APK Automatik di GitHub Actions)
 
 ------------------------------------------------------------
 0. PERATURAN TERAS SESI (DILARANG DIPADAM)
@@ -24,36 +24,44 @@ Status Projek : FASA 4 SELESAI (Sistem In-App Updater Skrin Padam & Auto-Install
 7. Sentiasa rekod senarai kerja yang sudah dilaksanakan, yang sedang dilaksanakan, dan yang dalam perancangan untuk dilaksanakan.
 8. Semak jika aplikasi mempunyai butang kemas kini manual (manual update) dalam aplikasi yang memuat turun kemas kini terus-menerus walaupun skrin dimatikan (screen off), memasang kemas kini secara automatik selepas muat turun selesai, dan mengelakkan aplikasi membeku (install freeze) — DISAHKAN AKTIF FASA 4.
 9. Rekod struktur fail yang dijana, diubah, dipadam, atau ditambah.
-10. Workflow GitHub Actions (.github/workflows/build-apk.yml) dijana pada Fasa Akhir (Fasa 5).
+10. Workflow GitHub Actions (.github/workflows/build-apk.yml) dijana pada Fasa Akhir (Fasa 5) — DISAHKAN AKTIF FASA 5.
 
 ------------------------------------------------------------
-1. SPESIFIKASI TERAS & SENI BINA SEMPOAMY
+1. SPESIFIKASI TERAS & SENI BINA SEMPOAMY (LENGKAP)
 ------------------------------------------------------------
 - Rangka Projek & UI Utama Ringan (FASA 1 - SELESAI):
   * Android Native Kotlin + XML View ringan tanpa Compose, orientasi sensorLandscape mesra tablet kanak-kanak.
   * Dwi-Tema (Cyber Sapphire Kids Gelap lalai & Soft Day Cerah) + Dwibahasa (BM/EN) terus di UI utama.
-  * Pilihan Jenis Sempoa (Soroban 1:4 vs Suanpan 2:5) terus di bar atas UI utama; kanvas interaktif tap + seret menegak + animasi lancar + 4/5 tiang.
+  * Pilihan Jenis Sempoa (Soroban 1:4 vs Suanpan 2:5) terus di bar atas UI utama; kanvas interaktif (AbacusView.kt) sokong tap + seret menegak + animasi lancar + pilihan 4/5 tiang + pecahan nilai tempat.
 - Enjin Soalan Hibrid BYOK Online Default + Offline Auto-Fallback & Auto-Recovery (FASA 2 - SELESAI):
-  * GeminiQuestionClient.kt (BYOK Gemini 3.5 Flash Lite batch 10 soalan JSON), QuestionCacheStore.kt, OfflineQuestionGenerator.kt (Tahap 1-3 dwibahasa), AbacusHintBuilder.kt, HybridQuestionEngine.kt (Auto-Recovery melalui NetworkCallback & ujian berkala semasa Offline automatik).
+  * GeminiQuestionClient.kt (BYOK Gemini 3.5 Flash Lite batch 10 soalan JSON tanpa kunci keras dalam APK), QuestionCacheStore.kt (simpanan tempatan + prefetch senyap bila baki <= 3), OfflineQuestionGenerator.kt (algoritma Tahap 1-3 dwibahasa BM/EN), AbacusHintBuilder.kt (petunjuk langkah demi langkah ikut Soroban/Suanpan), dan HybridQuestionEngine.kt (Auto-Recovery melalui ConnectivityManager.NetworkCallback + ujian berkala semasa mod Offline automatik).
 - Zon Ibu Bapa, BYOK, Kunci PIN, Bunyi Manik & Streak Harian (FASA 3 - SELESAI):
-  * ParentAiSettingsDialog.kt + ParentPinSecurity.kt (PIN 4-digit SHA-256 + salt, sekatan 30s) + BeadSoundEngine.kt (SoundPool sintesis WAV ringan) + DailyStatsManager.kt (statistik & streak harian).
+  * ParentAiSettingsDialog.kt: suis AI Online (Default) vs Paksa Offline 100%, input/lihat/simpan/uji/padam Kunci Gemini API (BYOK), pengurusan cache AI, dan reset kemajuan anak.
+  * ParentPinSecurity.kt & ParentPinDialog.kt: perlindungan PIN 4-digit SHA-256 + SecureRandom salt dengan sekatan 30 saat selepas 5 percubaan salah.
+  * BeadSoundEngine.kt: enjin bunyi ringan SoundPool (sintesis WAV klik manik, reset, betul & cuba lagi ke cache tanpa aset MP3 berat).
+  * DailyStatsManager.kt: statistik harian, streak berturut-turut, dan jumlah soalan betul.
 - Sistem In-App Updater Manual (Peraturan 8 - DISAHKAN AKTIF FASA 4):
-  * Panel manual "Semak Kemaskini" + "Muat Turun" / "Batal Muat Turun" + "Pasang APK" + paparan nota keluaran & bar kemajuan langsung diletakkan dengan selamat dalam Zon Ibu Bapa (ParentAiSettingsDialog.kt, dilindungi PIN jika ditetapkan).
-  * UpdateManager.kt menyemak https://raw.githubusercontent.com/MuzRC/SempoaMY/main/version.json (tanpa cache), membandingkan versionCode/versionName, mengesahkan header APK sah (PK\x03\x04, >= 50KB), dan membersihkan APK lama secara automatik.
-  * ApkDownloadService.kt menjalankan Foreground Service (foregroundServiceType="dataSync") dengan PowerManager.PARTIAL_WAKE_LOCK dan WifiManager.WifiLock supaya muat turun berjalan lancar walaupun skrin dimatikan (screen off), menyokong redirect GitHub Releases hingga 6 kali, dan menyiarkan status langsung ke UI.
-  * ApkInstaller.kt melaksanakan auto-install satu kali (tryAutoInstallOnce) sebaik muat turun tamat secara tidak menyekat (Handler main looper) melalui FileProvider (res/xml/file_paths.xml) dengan bendera anti-gandaan + cooldown 2 saat (anti install-freeze) serta semakan izin canRequestPackageInstalls().
-- GitHub Actions CI/CD & Finalisasi R8 (FASA 5 - FASA AKHIR):
-  * Jana .github/workflows/build-apk.yml (Java 21, Gradle 8.9, 5 Actions Secrets, release notes Gemini 3.5 Flash Lite, zipalign + apksigner, GitHub Releases, kemaskini automatik version.json, upload artifact) dan pemuktamadan proguard-rules.pro.
+  * Panel manual dalam Zon Ibu Bapa (Semak Kemaskini, Nota Keluaran, Muat Turun / Batal, Pasang APK).
+  * UpdateManager.kt menyemak https://raw.githubusercontent.com/MuzRC/SempoaMY/main/version.json, mengesahkan tandatangan header APK (PK\x03\x04, >= 50KB), dan membersihkan APK lama automatik.
+  * ApkDownloadService.kt menjalankan Foreground Service (dataSync) + PARTIAL_WAKE_LOCK + WifiLock untuk muat turun berterusan walaupun skrin dimatikan (screen off) + sokongan redirect GitHub Releases.
+  * ApkInstaller.kt melaksanakan auto-install satu kali (tryAutoInstallOnce) secara tidak menyekat (Handler main looper) melalui FileProvider (res/xml/file_paths.xml) + cooldown 2 saat anti install-freeze + semakan izin sumber tidak diketahui.
+- CI/CD GitHub Actions & Pengoptimuman R8 (DISAHKAN AKTIF FASA 5):
+  * .github/workflows/build-apk.yml menggunakan 5 Actions Secrets (GEMINI_API_KEY untuk release notes, KEYSTORE_BASE64, KEY_ALIAS, STORE_PASSWORD, KEY_PASSWORD) dengan Java 21 (Zulu), Gradle 8.9, penjana release notes Gemini 3.5 Flash Lite, zipalign + apksigner, GitHub Releases (SempoaMY-v{VER}-signed.apk), kemaskini automatik version.json ([skip ci]), dan upload artifact 14 hari.
+  * isMinifyEnabled = true & isShrinkResources = true aktif pada binaan release bersama peraturan R8 dimuktamadkan dalam app/proguard-rules.pro.
 
 ------------------------------------------------------------
-2. STRUKTUR DIREKTORI SEMASA (FASA 4)
+2. STRUKTUR DIREKTORI LENGKAP (FASA 5 - AKHIR)
 ------------------------------------------------------------
 SempoaMY/
+├── .github/
+│   └── workflows/
+│       └── build-apk.yml
 ├── .gitignore
 ├── build.gradle.kts
 ├── gradle.properties
 ├── handoff.txt
 ├── settings.gradle.kts
+├── version.json (dijana & dikemaskini automatik oleh GitHub Actions)
 └── app/
     ├── build.gradle.kts
     ├── proguard-rules.pro
@@ -90,35 +98,7 @@ SempoaMY/
         │   └── util/
         │       └── LocaleHelper.kt
         └── res/
-            ├── drawable/
-            │   ├── bg_btn_danger.xml
-            │   ├── bg_btn_gold.xml
-            │   ├── bg_btn_primary.xml
-            │   ├── bg_btn_secondary.xml
-            │   ├── bg_card_frosted.xml
-            │   ├── bg_hint_bar.xml
-            │   ├── bg_input_field.xml
-            │   ├── bg_pill_surface.xml
-            │   ├── bg_segment_active.xml
-            │   ├── bg_segment_container.xml
-            │   ├── bg_status_checking.xml
-            │   ├── bg_status_offline.xml
-            │   ├── bg_status_online.xml
-            │   ├── ic_abacus_logo.xml
-            │   ├── ic_check.xml
-            │   ├── ic_dice.xml
-            │   ├── ic_hint.xml
-            │   ├── ic_launcher_background.xml
-            │   ├── ic_launcher_foreground.xml
-            │   ├── ic_lock.xml
-            │   ├── ic_next.xml
-            │   ├── ic_reset.xml
-            │   ├── ic_settings.xml
-            │   ├── ic_star_gold.xml
-            │   ├── ic_streak.xml
-            │   ├── ic_theme_dark.xml
-            │   ├── ic_theme_light.xml
-            │   └── ic_update.xml
+            ├── drawable/ (28 fail vektor & bentuk UI)
             ├── layout/
             │   ├── activity_main.xml
             │   ├── dialog_parent_ai_settings.xml
@@ -145,31 +125,23 @@ SempoaMY/
 - FASA 1 (SELESAI): Rangka projek Android SempoaMY (Kotlin + XML View ringan), Dwi-Tema, Dwibahasa (BM/EN), pilihan pantas Soroban & Suanpan di UI utama, enjin model & kanvas sempoa interaktif, dialog tetapan pantas, dan handoff.txt.
 - FASA 2 (SELESAI): Enjin Soalan Hibrid lengkap (BYOK AI Online Default Gemini 3.5 Flash Lite batch 10 soalan JSON + Cache + Penjana Offline Tahap 1-3 + Auto-Recovery + Hint + UI Kuiz/Bebas).
 - FASA 3 (SELESAI): Zon Ibu Bapa & BYOK (input/simpan/uji/padam Kunci Gemini API, suis AI Online/Paksa Offline, cache, kunci PIN 4-digit SHA-256 + sekatan 30s, reset kemajuan), bunyi klik manik & ganjaran SoundPool, dan statistik Streak Harian.
-- FASA 4 (SELESAI): Sistem In-App Updater lengkap dalam Zon Ibu Bapa (UpdateModels.kt, UpdateManager.kt, ApkDownloadService.kt ForegroundService dataSync + PARTIAL_WAKE_LOCK + WifiLock untuk muat turun skrin padam + sokongan redirect GitHub Releases, ApkInstaller.kt auto-install satu kali tidak menyekat melalui FileProvider + cooldown 2s anti install-freeze + semakan izin sumber tidak diketahui, file_paths.xml, AndroidManifest.xml, UI & string dwibahasa, serta handoff.txt).
+- FASA 4 (SELESAI): Sistem In-App Updater lengkap dalam Zon Ibu Bapa (UpdateModels.kt, UpdateManager.kt, ApkDownloadService.kt ForegroundService dataSync + PARTIAL_WAKE_LOCK + WifiLock untuk muat turun skrin padam, ApkInstaller.kt auto-install satu kali anti-freeze melalui FileProvider + semakan izin).
+- FASA 5 (SELESAI): Workflow GitHub Actions lengkap (.github/workflows/build-apk.yml) dengan 5 Actions Secrets + release notes Gemini 3.5 Flash Lite + zipalign/apksigner + GitHub Releases + kemaskini automatik version.json + artifacts 14 hari, pengukuhan akhir R8 (app/proguard-rules.pro), dan finalisasi handoff.txt.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SempoaMY_Fasa4.zip ke folder repo tempatan di Termux dan push ke repositori GitHub MuzRC/SempoaMY.
+- Ekstrak SempoaMY_Fasa5.zip di Termux dan push ke repositori GitHub MuzRC/SempoaMY untuk mencetuskan binaan Release APK pertama di GitHub Actions.
 
 [DALAM PERANCANGAN]
-- FASA 5 (FASA AKHIR): Penjanaan .github/workflows/build-apk.yml menggunakan 5 Actions Secrets (Java 21, Gradle 8.9, penjana release notes Gemini 3.5 Flash Lite, zipalign + apksigner, GitHub Releases, kemaskini automatik version.json, upload artifact) serta pengukuhan akhir R8 (app/proguard-rules.pro) dan finalisasi handoff.txt.
+- Pemasangan & ujian lapangan Release APK pada tablet dan telefon harian (uji sentuhan manik Soroban/Suanpan, suis Dwi-Tema & BM/EN, kunci BYOK Gemini AI Online + Auto-Recovery Offline, PIN Ibu Bapa, dan In-App Updater); sebarang penambahbaikan v1.0.x+ boleh diteruskan terus daripada handoff.txt ini.
 
 ------------------------------------------------------------
-4. REKOD PERUBAHAN STRUKTUR FAIL (FASA 4)
+4. REKOD PERUBAHAN STRUKTUR FAIL (FASA 5 - AKHIR)
 ------------------------------------------------------------
 [DITAMBAH]
-- app/src/main/java/com/muzrc/sempoamy/updater/UpdateModels.kt
-- app/src/main/java/com/muzrc/sempoamy/updater/UpdateManager.kt
-- app/src/main/java/com/muzrc/sempoamy/updater/ApkDownloadService.kt
-- app/src/main/java/com/muzrc/sempoamy/updater/ApkInstaller.kt
-- app/src/main/res/xml/file_paths.xml
-- app/src/main/res/drawable/ic_update.xml
+- .github/workflows/build-apk.yml
 
 [DIUBAH]
-- app/src/main/AndroidManifest.xml
-- app/src/main/java/com/muzrc/sempoamy/ui/ParentAiSettingsDialog.kt
-- app/src/main/res/layout/dialog_parent_ai_settings.xml
-- app/src/main/res/values/strings.xml
-- app/src/main/res/values-en/strings.xml
+- app/proguard-rules.pro
 - handoff.txt
 
 [DIPADAM]
