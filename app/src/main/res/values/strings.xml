@@ -128,6 +128,35 @@
     <string name="pin_saved_toast">PIN Ibu Bapa berjaya disimpan.</string>
     <string name="pin_removed_toast">PIN Ibu Bapa telah dibuang.</string>
 
+    <!-- In-App Manual Updater (Phase 4) -->
+    <string name="updater_section_title">Kemas Kini Aplikasi (GitHub)</string>
+    <string name="updater_version_label">v%1$s (Binaan %2$d)</string>
+    <string name="updater_idle_hint">Ketuk Semak Kemaskini untuk menyemak versi terkini SempoaMY.</string>
+    <string name="updater_checking">Sedang menyemak versi terkini…</string>
+    <string name="updater_up_to_date">Aplikasi sudah versi terkini (v%1$s).</string>
+    <string name="updater_available_msg">Versi baharu v%1$s tersedia! Muat turun berjalan walaupun skrin padam.</string>
+    <string name="updater_check_failed">Gagal menyemak kemas kini (%1$s).</string>
+    <string name="updater_downloading_progress">Memuat turun v%1$s… %2$d%% (%3$s)</string>
+    <string name="updater_downloading_bytes">Memuat turun v%1$s… (%2$s)</string>
+    <string name="updater_ready_to_install">v%1$s selesai dimuat turun &amp; sedia dipasang!</string>
+    <string name="updater_download_error_detail">Muat turun gagal (%1$s). Cuba lagi.</string>
+    <string name="updater_download_failed">Muat turun kemas kini gagal.</string>
+    <string name="updater_cancelled">Muat turun kemas kini dibatalkan.</string>
+    <string name="updater_btn_check">Semak Kemaskini</string>
+    <string name="updater_btn_download">Muat Turun</string>
+    <string name="updater_btn_cancel_download">Batal Muat Turun</string>
+    <string name="updater_btn_install_saved">Pasang APK</string>
+    <string name="updater_invalid_apk">Fail APK tidak sah atau rosak. Sila muat turun semula.</string>
+    <string name="updater_grant_install_perm">Sila benarkan pemasangan aplikasi daripada sumber ini, kemudian ketuk Pasang APK.</string>
+    <string name="updater_install_launch_error">Gagal membuka pemasang APK sistem.</string>
+    <string name="updater_notif_channel_name">Kemas Kini SempoaMY</string>
+    <string name="updater_notif_channel_desc">Status muat turun kemas kini APK SempoaMY di latar belakang.</string>
+    <string name="updater_notif_title">Kemas Kini SempoaMY</string>
+    <string name="updater_notif_downloading_indeterminate">Memuat turun SempoaMY v%1$s…</string>
+    <string name="updater_notif_downloading_percent">Memuat turun SempoaMY v%1$s (%2$d%%)</string>
+    <string name="updater_notif_done_title">Muat Turun Selesai</string>
+    <string name="updater_notif_done_text">SempoaMY v%1$s sedia dipasang.</string>
+
     <string name="cd_toggle_theme">Tukar Tema</string>
     <string name="cd_open_settings">Buka Tetapan</string>
     <string name="cd_reset_beads">Reset Manik</string>

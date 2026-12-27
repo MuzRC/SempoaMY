@@ -128,6 +128,35 @@
     <string name="pin_saved_toast">Parent PIN saved successfully.</string>
     <string name="pin_removed_toast">Parent PIN removed.</string>
 
+    <!-- In-App Manual Updater (Phase 4) -->
+    <string name="updater_section_title">App Updates (GitHub)</string>
+    <string name="updater_version_label">v%1$s (Build %2$d)</string>
+    <string name="updater_idle_hint">Tap Check Updates to verify the latest SempoaMY release.</string>
+    <string name="updater_checking">Checking latest release…</string>
+    <string name="updater_up_to_date">You are already on the latest version (v%1$s).</string>
+    <string name="updater_available_msg">New version v%1$s available! Download continues even when screen turns off.</string>
+    <string name="updater_check_failed">Update check failed (%1$s).</string>
+    <string name="updater_downloading_progress">Downloading v%1$s… %2$d%% (%3$s)</string>
+    <string name="updater_downloading_bytes">Downloading v%1$s… (%2$s)</string>
+    <string name="updater_ready_to_install">v%1$s downloaded &amp; ready to install!</string>
+    <string name="updater_download_error_detail">Download failed (%1$s). Please retry.</string>
+    <string name="updater_download_failed">Update download failed.</string>
+    <string name="updater_cancelled">Update download cancelled.</string>
+    <string name="updater_btn_check">Check Updates</string>
+    <string name="updater_btn_download">Download</string>
+    <string name="updater_btn_cancel_download">Cancel Download</string>
+    <string name="updater_btn_install_saved">Install APK</string>
+    <string name="updater_invalid_apk">APK file is invalid or corrupted. Please download again.</string>
+    <string name="updater_grant_install_perm">Please allow installing apps from this source, then tap Install APK.</string>
+    <string name="updater_install_launch_error">Unable to open system APK installer.</string>
+    <string name="updater_notif_channel_name">SempoaMY Updates</string>
+    <string name="updater_notif_channel_desc">Background APK download progress for SempoaMY.</string>
+    <string name="updater_notif_title">SempoaMY Update</string>
+    <string name="updater_notif_downloading_indeterminate">Downloading SempoaMY v%1$s…</string>
+    <string name="updater_notif_downloading_percent">Downloading SempoaMY v%1$s (%2$d%%)</string>
+    <string name="updater_notif_done_title">Download Complete</string>
+    <string name="updater_notif_done_text">SempoaMY v%1$s is ready to install.</string>
+
     <string name="cd_toggle_theme">Toggle Theme</string>
     <string name="cd_open_settings">Open Settings</string>
     <string name="cd_reset_beads">Reset Beads</string>
