@@ -237,8 +237,8 @@ class GeminiQuestionClient {
         maxTarget: Long
     ): List<AbacusQuestion> {
         val cleaned = rawText
-            .replace(Regex("^```[a-zA-Z]*\s*"), "")
-            .replace(Regex("\s*```$"), "")
+            .replace(Regex("^```[a-zA-Z]*\\s*"), "")
+            .replace(Regex("\\s*```$"), "")
             .trim()
 
         val isEn = language == SempoaPrefs.LANG_EN

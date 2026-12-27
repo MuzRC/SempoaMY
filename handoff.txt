@@ -10,7 +10,7 @@ SDK           : compileSdk 35 | targetSdk 35 | minSdk 26
 Bahasa UI     : Dwibahasa (Bahasa Melayu Lalai & Bahasa Inggeris, Tukar Terus di UI Utama)
 Tema UI       : Dwi-Tema (Cyber Sapphire Kids Gelap Lalai & Soft Day Cerah)
 Jenis Sempoa  : Soroban (1 Atas, 4 Bawah) & Suanpan (2 Atas, 5 Bawah) — Tukar Bila-Bila Masa di UI Utama
-Status Projek : LENGKAP FASA 1–5 (Sedia Untuk Binaan Release APK Automatik di GitHub Actions)
+Status Projek : LENGKAP FASA 1–5 + PEMBAIKAN ESCAPE REGEX KOTLIN (Sedia Bina Release APK)
 
 ------------------------------------------------------------
 0. PERATURAN TERAS SESI (DILARANG DIPADAM)
@@ -33,7 +33,7 @@ Status Projek : LENGKAP FASA 1–5 (Sedia Untuk Binaan Release APK Automatik di 
   * Android Native Kotlin + XML View ringan tanpa Compose, orientasi sensorLandscape mesra tablet kanak-kanak.
   * Dwi-Tema (Cyber Sapphire Kids Gelap lalai & Soft Day Cerah) + Dwibahasa (BM/EN) terus di UI utama.
   * Pilihan Jenis Sempoa (Soroban 1:4 vs Suanpan 2:5) terus di bar atas UI utama; kanvas interaktif (AbacusView.kt) sokong tap + seret menegak + animasi lancar + pilihan 4/5 tiang + pecahan nilai tempat.
-- Enjin Soalan Hibrid BYOK Online Default + Offline Auto-Fallback & Auto-Recovery (FASA 2 - SELESAI):
+- Enjin Soalan Hibrid BYOK Online Default + Offline Auto-Fallback & Auto-Recovery (FASA 2 - SELESAI + FIX REGEX):
   * GeminiQuestionClient.kt (BYOK Gemini 3.5 Flash Lite batch 10 soalan JSON tanpa kunci keras dalam APK), QuestionCacheStore.kt (simpanan tempatan + prefetch senyap bila baki <= 3), OfflineQuestionGenerator.kt (algoritma Tahap 1-3 dwibahasa BM/EN), AbacusHintBuilder.kt (petunjuk langkah demi langkah ikut Soroban/Suanpan), dan HybridQuestionEngine.kt (Auto-Recovery melalui ConnectivityManager.NetworkCallback + ujian berkala semasa mod Offline automatik).
 - Zon Ibu Bapa, BYOK, Kunci PIN, Bunyi Manik & Streak Harian (FASA 3 - SELESAI):
   * ParentAiSettingsDialog.kt: suis AI Online (Default) vs Paksa Offline 100%, input/lihat/simpan/uji/padam Kunci Gemini API (BYOK), pengurusan cache AI, dan reset kemajuan anak.
@@ -50,7 +50,7 @@ Status Projek : LENGKAP FASA 1–5 (Sedia Untuk Binaan Release APK Automatik di 
   * isMinifyEnabled = true & isShrinkResources = true aktif pada binaan release bersama peraturan R8 dimuktamadkan dalam app/proguard-rules.pro.
 
 ------------------------------------------------------------
-2. STRUKTUR DIREKTORI LENGKAP (FASA 5 - AKHIR)
+2. STRUKTUR DIREKTORI LENGKAP (SEMASA)
 ------------------------------------------------------------
 SempoaMY/
 ├── .github/
@@ -127,21 +127,22 @@ SempoaMY/
 - FASA 3 (SELESAI): Zon Ibu Bapa & BYOK (input/simpan/uji/padam Kunci Gemini API, suis AI Online/Paksa Offline, cache, kunci PIN 4-digit SHA-256 + sekatan 30s, reset kemajuan), bunyi klik manik & ganjaran SoundPool, dan statistik Streak Harian.
 - FASA 4 (SELESAI): Sistem In-App Updater lengkap dalam Zon Ibu Bapa (UpdateModels.kt, UpdateManager.kt, ApkDownloadService.kt ForegroundService dataSync + PARTIAL_WAKE_LOCK + WifiLock untuk muat turun skrin padam, ApkInstaller.kt auto-install satu kali anti-freeze melalui FileProvider + semakan izin).
 - FASA 5 (SELESAI): Workflow GitHub Actions lengkap (.github/workflows/build-apk.yml) dengan 5 Actions Secrets + release notes Gemini 3.5 Flash Lite + zipalign/apksigner + GitHub Releases + kemaskini automatik version.json + artifacts 14 hari, pengukuhan akhir R8 (app/proguard-rules.pro), dan finalisasi handoff.txt.
+- PEMBAIKAN RALAT KOMPILASI KOTLIN (SELESAI): Membetulkan escape sequence regex (\s*) pada baris 240–241 dalam GeminiQuestionClient.kt (parseQuestionsJson) supaya tugas :app:compileReleaseKotlin lulus tanpa ralat.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SempoaMY_Fasa5.zip di Termux dan push ke repositori GitHub MuzRC/SempoaMY untuk mencetuskan binaan Release APK pertama di GitHub Actions.
+- Ekstrak SempoaMY_FixKotlinEscape.zip di Termux dan push ke repositori GitHub MuzRC/SempoaMY untuk binaan Release APK yang berjaya di GitHub Actions.
 
 [DALAM PERANCANGAN]
 - Pemasangan & ujian lapangan Release APK pada tablet dan telefon harian (uji sentuhan manik Soroban/Suanpan, suis Dwi-Tema & BM/EN, kunci BYOK Gemini AI Online + Auto-Recovery Offline, PIN Ibu Bapa, dan In-App Updater); sebarang penambahbaikan v1.0.x+ boleh diteruskan terus daripada handoff.txt ini.
 
 ------------------------------------------------------------
-4. REKOD PERUBAHAN STRUKTUR FAIL (FASA 5 - AKHIR)
+4. REKOD PERUBAHAN STRUKTUR FAIL (PEMBAIKAN ESCAPE REGEX KOTLIN)
 ------------------------------------------------------------
 [DITAMBAH]
-- .github/workflows/build-apk.yml
+- Tiada
 
 [DIUBAH]
-- app/proguard-rules.pro
+- app/src/main/java/com/muzrc/sempoamy/engine/GeminiQuestionClient.kt
 - handoff.txt
 
 [DIPADAM]
