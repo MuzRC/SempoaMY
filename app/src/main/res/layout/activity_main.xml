@@ -7,37 +7,37 @@
     android:orientation="vertical"
     android:paddingStart="14dp"
     android:paddingEnd="14dp"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
 
     <!-- TOP CONTROL BAR -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="44dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <!-- App Logo & Title -->
         <ImageView
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/ic_abacus_logo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="7dp"
             android:text="@string/app_name"
             android:textColor="@color/text_primary"
-            android:textSize="18sp"
+            android:textSize="17sp"
             android:textStyle="bold" />
 
         <!-- Soroban | Suanpan Instant Switcher on Main UI -->
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:layout_marginStart="14dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="12dp"
             android:background="@drawable/bg_segment_container"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -49,11 +49,11 @@
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_segment_active"
                 android:gravity="center"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
                 android:text="@string/soroban_label"
                 android:textColor="@color/text_on_accent"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -61,11 +61,47 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
                 android:text="@string/suanpan_label"
                 android:textColor="@color/text_secondary"
-                android:textSize="13sp"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Mode Switcher: Quiz | Free -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_segment_container"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <TextView
+                android:id="@+id/btnModeQuiz"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_segment_active"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/mode_quiz"
+                android:textColor="@color/text_on_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnModeFree"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/mode_free_play"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -75,12 +111,14 @@
             android:layout_height="1dp"
             android:layout_weight="1" />
 
-        <!-- Status Badge (Online/Offline indicator ready for Phase 2) -->
+        <!-- Status Badge (Clickable to inspect / retry Online) -->
         <TextView
             android:id="@+id/tvConnectionStatus"
             android:layout_width="wrap_content"
-            android:layout_height="30dp"
+            android:layout_height="28dp"
             android:background="@drawable/bg_status_online"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
@@ -92,17 +130,17 @@
         <!-- Stars Counter -->
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="34dp"
-            android:layout_marginStart="8dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
             android:background="@drawable/bg_pill_surface"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="10dp"
-            android:paddingEnd="12dp">
+            android:paddingStart="9dp"
+            android:paddingEnd="10dp">
 
             <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_star_gold" />
 
@@ -110,83 +148,113 @@
                 android:id="@+id/tvStarsCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
+                android:layout_marginStart="4dp"
                 android:text="0"
                 android:textColor="@color/accent_gold"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
         <!-- Language Switch Pill (BM / EN) -->
         <TextView
             android:id="@+id/btnToggleLanguage"
-            android:layout_width="42dp"
-            android:layout_height="34dp"
-            android:layout_marginStart="8dp"
+            android:layout_width="38dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="6dp"
             android:background="@drawable/bg_pill_surface"
             android:gravity="center"
             android:text="@string/lang_bm"
             android:textColor="@color/accent_cyan"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <!-- Theme Toggle Button -->
         <ImageButton
             android:id="@+id/btnToggleTheme"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="8dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="6dp"
             android:background="@drawable/bg_pill_surface"
             android:contentDescription="@string/cd_toggle_theme"
-            android:padding="7dp"
+            android:padding="6dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_theme_dark" />
 
         <!-- Settings Button -->
         <ImageButton
             android:id="@+id/btnSettings"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="8dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="6dp"
             android:background="@drawable/bg_pill_surface"
             android:contentDescription="@string/cd_open_settings"
-            android:padding="7dp"
+            android:padding="6dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_settings" />
     </LinearLayout>
 
-    <!-- QUESTION / MODE BANNER -->
+    <!-- QUESTION & DIFFICULTY BANNER -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="5dp"
         android:background="@drawable/bg_card_frosted"
         android:gravity="center_vertical"
-        android:minHeight="48dp"
+        android:minHeight="46dp"
         android:orientation="horizontal"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp">
 
-        <TextView
-            android:id="@+id/tvModeBadge"
+        <!-- Level Selector (T1 / T2 / T3) -->
+        <LinearLayout
+            android:id="@+id/layoutLevelSelector"
             android:layout_width="wrap_content"
-            android:layout_height="28dp"
-            android:background="@drawable/bg_segment_active"
-            android:gravity="center"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/mode_free_play"
-            android:textColor="@color/text_on_accent"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:layout_height="30dp"
+            android:background="@drawable/bg_segment_container"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="2dp">
 
+            <TextView
+                android:id="@+id/btnLevel1"
+                android:layout_width="34dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_segment_active"
+                android:gravity="center"
+                android:text="@string/level_1_short"
+                android:textColor="@color/text_on_accent"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnLevel2"
+                android:layout_width="34dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/level_2_short"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnLevel3"
+                android:layout_width="34dp"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/level_3_short"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Question Text -->
         <TextView
             android:id="@+id/tvBannerPrompt"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="10dp"
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="2"
@@ -195,29 +263,64 @@
             android:textSize="15sp"
             android:textStyle="bold" />
 
+        <!-- Expression Pill -->
+        <TextView
+            android:id="@+id/tvQuestionExpr"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_pill_surface"
+            android:fontFamily="monospace"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:textColor="@color/accent_cyan"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/tvAbacusTypeInfo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="8dp"
             android:text="@string/soroban_desc"
             android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
     </LinearLayout>
+
+    <!-- COLLAPSIBLE HINT BANNER -->
+    <TextView
+        android:id="@+id/tvHintBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_hint_bar"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 
     <!-- MAIN INTERACTIVE ABACUS CANVAS -->
     <com.muzrc.sempoamy.ui.AbacusView
         android:id="@+id/abacusView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="6dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
         android:layout_weight="1" />
 
     <!-- BOTTOM VALUE & CONTROLS BAR -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="52dp"
         android:background="@drawable/bg_card_frosted"
         android:gravity="center_vertical"
         android:orientation="horizontal"
@@ -229,8 +332,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/tvCurrentValue"
@@ -239,14 +342,14 @@
                 android:fontFamily="monospace"
                 android:text="0"
                 android:textColor="@color/accent_cyan"
-                android:textSize="28sp"
+                android:textSize="26sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvPlaceBreakdown"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
@@ -259,38 +362,68 @@
         <LinearLayout
             android:id="@+id/btnResetBeads"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="38dp"
             android:background="@drawable/bg_btn_secondary"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
             android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp">
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
 
             <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
                 android:contentDescription="@string/cd_reset_beads"
                 android:src="@drawable/ic_reset" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
                 android:text="@string/btn_reset"
                 android:textColor="@color/text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Random Target Button -->
+        <!-- Hint Button (Quiz Mode) -->
         <LinearLayout
-            android:id="@+id/btnRandomTarget"
+            android:id="@+id/btnHint"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="38dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/bg_btn_gold"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_hint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:text="@string/btn_hint"
+                android:textColor="@color/text_on_gold"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Check / Next Answer Button -->
+        <LinearLayout
+            android:id="@+id/btnCheckAnswer"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_btn_primary"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -299,39 +432,9 @@
             android:paddingEnd="14dp">
 
             <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_dice" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:text="@string/btn_random"
-                android:textColor="@color/text_on_gold"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Check Answer Button (Visible in Build Number Mode) -->
-        <LinearLayout
-            android:id="@+id/btnCheckAnswer"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_btn_primary"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:visibility="gone">
-
-            <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:id="@+id/ivCheckButtonIcon"
+                android:layout_width="17dp"
+                android:layout_height="17dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_check" />
 
@@ -339,7 +442,7 @@
                 android:id="@+id/tvCheckButtonLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
                 android:text="@string/btn_check"
                 android:textColor="@color/text_on_accent"
                 android:textSize="13sp"

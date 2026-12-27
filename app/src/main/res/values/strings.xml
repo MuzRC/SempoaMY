@@ -7,24 +7,40 @@
     <string name="suanpan_desc">Suanpan (2 Atas · 5 Bawah)</string>
 
     <string name="status_online_ready">AI Online</string>
+    <string name="status_checking_online">Menyemak AI…</string>
+    <string name="status_offline_auto">Offline · Auto</string>
     <string name="status_offline_ready">Offline</string>
     <string name="lang_bm">BM</string>
     <string name="lang_en">EN</string>
 
-    <string name="mode_free_play">Mod Bebas</string>
-    <string name="mode_quick_target">Susun Nombor</string>
-    <string name="banner_free_prompt">Tolak atau sentuh manik untuk meneroka nombor!</string>
-    <string name="banner_target_prompt">Susun nombor %1$d pada sempoa!</string>
-    <string name="banner_target_correct">Tahniah! Betul %1$d! (+1 ★)</string>
-    <string name="banner_target_try_again">Hampir tepat! Nilai semasa %1$d, cuba susun %2$d.</string>
+    <string name="mode_quiz">Kuiz</string>
+    <string name="mode_free_play">Bebas</string>
+    <string name="level_1_short">T1</string>
+    <string name="level_2_short">T2</string>
+    <string name="level_3_short">T3</string>
+
+    <string name="banner_free_prompt">Mod Bebas — tolak atau sentuh manik untuk meneroka nombor!</string>
+    <string name="banner_loading_ai">Menjana soalan pintar daripada AI…</string>
+    <string name="banner_quiz_correct">Tahniah! Jawapan %1$d tepat! (+%2$d ★)</string>
+    <string name="banner_quiz_try_again">Belum tepat! Nilai semasa %1$d, cuba lagi atau tekan Petunjuk.</string>
+
+    <string name="source_tag_ai">AI</string>
+    <string name="source_tag_offline">Offline</string>
+
+    <string name="toast_status_online">Mod AI Online aktif (Gemini 3.5 Flash Lite).</string>
+    <string name="toast_status_checking">Sedang menyambung ke AI Online…</string>
+    <string name="toast_status_offline_auto">Mod Offline automatik. Sedang menguji sambungan AI Online semula…</string>
+    <string name="toast_status_no_key">Kunci API (BYOK) belum diisi — soalan Offline automatik digunakan.</string>
+    <string name="toast_status_forced_offline">Mod Offline dipilih secara manual.</string>
 
     <string name="value_label">Nilai Semasa</string>
     <string name="value_zero_desc">Sifar — sentuh manik untuk mula mengira</string>
 
     <string name="btn_reset">Reset</string>
-    <string name="btn_random">Nombor Rawak</string>
+    <string name="btn_hint">Petunjuk</string>
     <string name="btn_check">Semak</string>
     <string name="btn_next">Seterusnya</string>
+    <string name="btn_start_quiz">Mula Kuiz</string>
 
     <!-- Place Value Labels (5 rods) -->
     <string name="place_ten_thousands">P.Ribu</string>
@@ -49,7 +65,7 @@
     <string name="settings_rods_4">4 Tiang (0 – 9,999)</string>
     <string name="settings_rods_5">5 Tiang (0 – 99,999)</string>
     <string name="settings_haptic_label">Getaran Sentuhan Manik</string>
-    <string name="settings_phase_note">Fasa 1: Asas Sempoa Interaktif &amp; Dwi-Tema. Enjin Soalan AI (BYOK) akan aktif pada Fasa 2.</string>
+    <string name="settings_phase_note">Fasa 2: Enjin Soalan Hibrid (AI Online BYOK + Offline Auto-Recovery) aktif. Tetapan Kunci API &amp; Ibu Bapa penuh akan ditambah pada Fasa 3.</string>
     <string name="btn_close">Tutup</string>
 
     <string name="cd_toggle_theme">Tukar Tema</string>

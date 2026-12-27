@@ -5,44 +5,63 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import com.muzrc.sempoamy.data.SempoaPrefs
+import com.muzrc.sempoamy.engine.AbacusHintBuilder
+import com.muzrc.sempoamy.engine.HybridQuestionEngine
+import com.muzrc.sempoamy.model.AbacusQuestion
 import com.muzrc.sempoamy.model.AbacusType
+import com.muzrc.sempoamy.model.DifficultyLevel
+import com.muzrc.sempoamy.model.EngineConnectionState
 import com.muzrc.sempoamy.ui.AbacusView
 import com.muzrc.sempoamy.util.LocaleHelper
-import kotlin.random.Random
 
-class MainActivity : AppCompatActivity(), AbacusView.OnValueChangeListener {
+class MainActivity : AppCompatActivity(),
+    AbacusView.OnValueChangeListener,
+    HybridQuestionEngine.Listener {
 
     private lateinit var prefs: SempoaPrefs
+    private lateinit var questionEngine: HybridQuestionEngine
     private lateinit var abacusView: AbacusView
 
     private lateinit var btnSelectSoroban: TextView
     private lateinit var btnSelectSuanpan: TextView
+    private lateinit var btnModeQuiz: TextView
+    private lateinit var btnModeFree: TextView
     private lateinit var tvConnectionStatus: TextView
     private lateinit var tvStarsCount: TextView
     private lateinit var btnToggleLanguage: TextView
     private lateinit var btnToggleTheme: ImageButton
     private lateinit var btnSettings: ImageButton
 
-    private lateinit var tvModeBadge: TextView
+    private lateinit var layoutLevelSelector: LinearLayout
+    private lateinit var btnLevel1: TextView
+    private lateinit var btnLevel2: TextView
+    private lateinit var btnLevel3: TextView
     private lateinit var tvBannerPrompt: TextView
+    private lateinit var tvQuestionExpr: TextView
     private lateinit var tvAbacusTypeInfo: TextView
+    private lateinit var tvHintBanner: TextView
 
     private lateinit var tvCurrentValue: TextView
     private lateinit var tvPlaceBreakdown: TextView
     private lateinit var btnResetBeads: LinearLayout
-    private lateinit var btnRandomTarget: LinearLayout
+    private lateinit var btnHint: LinearLayout
     private lateinit var btnCheckAnswer: LinearLayout
+    private lateinit var ivCheckButtonIcon: ImageView
     private lateinit var tvCheckButtonLabel: TextView
 
-    private var targetNumber: Long? = null
-    private var targetSolved: Boolean = false
+    private var isQuizMode: Boolean = true
+    private var currentQuestion: AbacusQuestion? = null
+    private var currentSolved: Boolean = false
+    private var hintUsedOnCurrent: Boolean = false
 
     override fun attachBaseContext(newBase: Context) {
         val savedLang = SempoaPrefs(newBase).language
@@ -55,30 +74,56 @@ class MainActivity : AppCompatActivity(), AbacusView.OnValueChangeListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        questionEngine = HybridQuestionEngine(this, prefs)
+
         bindViews()
         setupInitialState()
         setupListeners()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        questionEngine.setListener(this)
+        questionEngine.startMonitoring()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        questionEngine.stopMonitoring()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        questionEngine.shutdown()
     }
 
     private fun bindViews() {
         abacusView = findViewById(R.id.abacusView)
         btnSelectSoroban = findViewById(R.id.btnSelectSoroban)
         btnSelectSuanpan = findViewById(R.id.btnSelectSuanpan)
+        btnModeQuiz = findViewById(R.id.btnModeQuiz)
+        btnModeFree = findViewById(R.id.btnModeFree)
         tvConnectionStatus = findViewById(R.id.tvConnectionStatus)
         tvStarsCount = findViewById(R.id.tvStarsCount)
         btnToggleLanguage = findViewById(R.id.btnToggleLanguage)
         btnToggleTheme = findViewById(R.id.btnToggleTheme)
         btnSettings = findViewById(R.id.btnSettings)
 
-        tvModeBadge = findViewById(R.id.tvModeBadge)
+        layoutLevelSelector = findViewById(R.id.layoutLevelSelector)
+        btnLevel1 = findViewById(R.id.btnLevel1)
+        btnLevel2 = findViewById(R.id.btnLevel2)
+        btnLevel3 = findViewById(R.id.btnLevel3)
         tvBannerPrompt = findViewById(R.id.tvBannerPrompt)
+        tvQuestionExpr = findViewById(R.id.tvQuestionExpr)
         tvAbacusTypeInfo = findViewById(R.id.tvAbacusTypeInfo)
+        tvHintBanner = findViewById(R.id.tvHintBanner)
 
         tvCurrentValue = findViewById(R.id.tvCurrentValue)
         tvPlaceBreakdown = findViewById(R.id.tvPlaceBreakdown)
         btnResetBeads = findViewById(R.id.btnResetBeads)
-        btnRandomTarget = findViewById(R.id.btnRandomTarget)
+        btnHint = findViewById(R.id.btnHint)
         btnCheckAnswer = findViewById(R.id.btnCheckAnswer)
+        ivCheckButtonIcon = findViewById(R.id.ivCheckButtonIcon)
         tvCheckButtonLabel = findViewById(R.id.tvCheckButtonLabel)
     }
 
@@ -89,11 +134,13 @@ class MainActivity : AppCompatActivity(), AbacusView.OnValueChangeListener {
         abacusView.onValueChangeListener = this
 
         updateAbacusTypeUi(prefs.abacusType)
+        updateLevelUi(prefs.difficultyLevel)
         updateThemeButtonIcon()
         updateLanguageButtonLabel()
-        updateConnectionBadge()
         tvStarsCount.text = prefs.starsCount.toString()
-        enterFreePlayMode()
+
+        onConnectionStateChanged(questionEngine.currentState)
+        enterQuizMode(loadFreshQuestion = true)
         onValueChanged(abacusView.model.getTotalValue())
     }
 
@@ -103,6 +150,7 @@ class MainActivity : AppCompatActivity(), AbacusView.OnValueChangeListener {
                 prefs.abacusType = AbacusType.SOROBAN
                 abacusView.setAbacusType(AbacusType.SOROBAN)
                 updateAbacusTypeUi(AbacusType.SOROBAN)
+                refreshVisibleHintForAbacusType()
             }
         }
 
@@ -111,7 +159,38 @@ class MainActivity : AppCompatActivity(), AbacusView.OnValueChangeListener {
                 prefs.abacusType = AbacusType.SUANPAN
                 abacusView.setAbacusType(AbacusType.SUANPAN)
                 updateAbacusTypeUi(AbacusType.SUANPAN)
+                refreshVisibleHintForAbacusType()
             }
+        }
+
+        btnModeQuiz.setOnClickListener {
+            if (!isQuizMode) {
+                enterQuizMode(loadFreshQuestion = currentQuestion == null)
+            }
+        }
+
+        btnModeFree.setOnClickListener {
+            if (isQuizMode) {
+                enterFreePlayMode()
+            }
+        }
+
+        btnLevel1.setOnClickListener { selectDifficulty(DifficultyLevel.LEVEL_1) }
+        btnLevel2.setOnClickListener { selectDifficulty(DifficultyLevel.LEVEL_2) }
+        btnLevel3.setOnClickListener { selectDifficulty(DifficultyLevel.LEVEL_3) }
+
+        tvConnectionStatus.setOnClickListener {
+            val msgRes = when (questionEngine.currentState) {
+                EngineConnectionState.AI_ONLINE -> R.string.toast_status_online
+                EngineConnectionState.CHECKING_ONLINE -> R.string.toast_status_checking
+                EngineConnectionState.OFFLINE_AUTO_FALLBACK -> {
+                    questionEngine.forceRetryOnlineNow()
+                    R.string.toast_status_offline_auto
+                }
+                EngineConnectionState.OFFLINE_NO_KEY -> R.string.toast_status_no_key
+                EngineConnectionState.OFFLINE_FORCED -> R.string.toast_status_forced_offline
+            }
+            Toast.makeText(this, msgRes, Toast.LENGTH_SHORT).show()
         }
 
         btnToggleLanguage.setOnClickListener {
@@ -138,27 +217,174 @@ class MainActivity : AppCompatActivity(), AbacusView.OnValueChangeListener {
             showQuickSettingsDialog()
         }
 
-        tvModeBadge.setOnClickListener {
-            if (targetNumber != null) {
-                enterFreePlayMode()
-            } else {
-                startRandomTargetChallenge()
-            }
-        }
-
         btnResetBeads.setOnClickListener {
             abacusView.resetBeads()
         }
 
-        btnRandomTarget.setOnClickListener {
-            startRandomTargetChallenge()
+        btnHint.setOnClickListener {
+            toggleHintBanner()
         }
 
         btnCheckAnswer.setOnClickListener {
-            if (targetSolved) {
-                startRandomTargetChallenge()
+            if (!isQuizMode) {
+                enterQuizMode(loadFreshQuestion = true)
+            } else if (currentSolved) {
+                loadNextQuestion()
             } else {
-                checkCurrentTargetAnswer()
+                checkCurrentAnswer()
+            }
+        }
+    }
+
+    private fun selectDifficulty(level: DifficultyLevel) {
+        if (prefs.difficultyLevel == level && currentQuestion != null) return
+        prefs.difficultyLevel = level
+        updateLevelUi(level)
+        if (isQuizMode) {
+            loadNextQuestion()
+        }
+    }
+
+    private fun enterFreePlayMode() {
+        isQuizMode = false
+        updateModeToggleUi()
+        layoutLevelSelector.visibility = View.GONE
+        tvQuestionExpr.visibility = View.GONE
+        tvHintBanner.visibility = View.GONE
+        btnHint.visibility = View.GONE
+
+        tvBannerPrompt.setText(R.string.banner_free_prompt)
+        tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
+
+        ivCheckButtonIcon.setImageResource(R.drawable.ic_next)
+        tvCheckButtonLabel.setText(R.string.btn_start_quiz)
+    }
+
+    private fun enterQuizMode(loadFreshQuestion: Boolean) {
+        isQuizMode = true
+        updateModeToggleUi()
+        layoutLevelSelector.visibility = View.VISIBLE
+        btnHint.visibility = View.VISIBLE
+
+        if (loadFreshQuestion || currentQuestion == null) {
+            loadNextQuestion()
+        } else {
+            renderQuestion(currentQuestion!!)
+        }
+    }
+
+    private fun loadNextQuestion() {
+        currentSolved = false
+        hintUsedOnCurrent = false
+        tvHintBanner.visibility = View.GONE
+        abacusView.resetBeads()
+
+        tvBannerPrompt.setText(R.string.banner_loading_ai)
+        tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+        tvQuestionExpr.visibility = View.GONE
+        ivCheckButtonIcon.setImageResource(R.drawable.ic_check)
+        tvCheckButtonLabel.setText(R.string.btn_check)
+
+        questionEngine.requestNextQuestion(
+            level = prefs.difficultyLevel,
+            abacusType = prefs.abacusType,
+            language = prefs.language,
+            rodCount = prefs.rodCount
+        )
+    }
+
+    override fun onQuestionReady(question: AbacusQuestion) {
+        currentQuestion = question
+        currentSolved = false
+        hintUsedOnCurrent = false
+        if (isQuizMode) {
+            renderQuestion(question)
+        }
+    }
+
+    private fun renderQuestion(question: AbacusQuestion) {
+        tvBannerPrompt.text = question.prompt
+        tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
+        tvHintBanner.visibility = View.GONE
+
+        if (question.expression.isNotBlank() && question.expression != question.targetNumber.toString()) {
+            tvQuestionExpr.text = question.expression
+            tvQuestionExpr.visibility = View.VISIBLE
+        } else {
+            tvQuestionExpr.visibility = View.GONE
+        }
+
+        ivCheckButtonIcon.setImageResource(R.drawable.ic_check)
+        tvCheckButtonLabel.setText(R.string.btn_check)
+    }
+
+    private fun toggleHintBanner() {
+        val question = currentQuestion ?: return
+        if (tvHintBanner.visibility == View.VISIBLE) {
+            tvHintBanner.visibility = View.GONE
+            return
+        }
+        hintUsedOnCurrent = true
+        val isEn = prefs.language == SempoaPrefs.LANG_EN
+        val hintText = if (question.hint.isNotBlank()) {
+            question.hint
+        } else {
+            AbacusHintBuilder.buildHint(question.targetNumber, prefs.abacusType, isEn)
+        }
+        tvHintBanner.text = hintText
+        tvHintBanner.visibility = View.VISIBLE
+    }
+
+    private fun refreshVisibleHintForAbacusType() {
+        val question = currentQuestion ?: return
+        if (tvHintBanner.visibility == View.VISIBLE) {
+            val isEn = prefs.language == SempoaPrefs.LANG_EN
+            tvHintBanner.text = AbacusHintBuilder.buildHint(question.targetNumber, prefs.abacusType, isEn)
+        }
+    }
+
+    private fun checkCurrentAnswer() {
+        val question = currentQuestion ?: return
+        val currentVal = abacusView.model.getTotalValue()
+        if (currentVal == question.targetNumber) {
+            currentSolved = true
+            val earnedStars = if (hintUsedOnCurrent) 1 else question.level.coerceIn(1, 3)
+            val totalStars = prefs.addStar(earnedStars)
+            prefs.incrementSolved()
+            tvStarsCount.text = totalStars.toString()
+
+            tvBannerPrompt.text = getString(R.string.banner_quiz_correct, question.targetNumber, earnedStars)
+            tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.accent_green))
+            ivCheckButtonIcon.setImageResource(R.drawable.ic_next)
+            tvCheckButtonLabel.setText(R.string.btn_next)
+        } else {
+            tvBannerPrompt.text = getString(R.string.banner_quiz_try_again, currentVal)
+            tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.accent_gold))
+        }
+    }
+
+    override fun onConnectionStateChanged(state: EngineConnectionState) {
+        when (state) {
+            EngineConnectionState.AI_ONLINE -> {
+                tvConnectionStatus.setBackgroundResource(R.drawable.bg_status_online)
+                tvConnectionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_green))
+                tvConnectionStatus.setText(R.string.status_online_ready)
+            }
+            EngineConnectionState.CHECKING_ONLINE -> {
+                tvConnectionStatus.setBackgroundResource(R.drawable.bg_status_checking)
+                tvConnectionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_cyan))
+                tvConnectionStatus.setText(R.string.status_checking_online)
+            }
+            EngineConnectionState.OFFLINE_AUTO_FALLBACK -> {
+                tvConnectionStatus.setBackgroundResource(R.drawable.bg_status_offline)
+                tvConnectionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_gold))
+                tvConnectionStatus.setText(R.string.status_offline_auto)
+            }
+            EngineConnectionState.OFFLINE_NO_KEY,
+            EngineConnectionState.OFFLINE_FORCED -> {
+                tvConnectionStatus.setBackgroundResource(R.drawable.bg_status_offline)
+                tvConnectionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_gold))
+                tvConnectionStatus.setText(R.string.status_offline_ready)
             }
         }
     }
@@ -182,6 +408,43 @@ class MainActivity : AppCompatActivity(), AbacusView.OnValueChangeListener {
         }
     }
 
+    private fun updateModeToggleUi() {
+        val activeColor = ContextCompat.getColor(this, R.color.text_on_accent)
+        val inactiveColor = ContextCompat.getColor(this, R.color.text_secondary)
+
+        if (isQuizMode) {
+            btnModeQuiz.setBackgroundResource(R.drawable.bg_segment_active)
+            btnModeQuiz.setTextColor(activeColor)
+            btnModeFree.background = null
+            btnModeFree.setTextColor(inactiveColor)
+        } else {
+            btnModeFree.setBackgroundResource(R.drawable.bg_segment_active)
+            btnModeFree.setTextColor(activeColor)
+            btnModeQuiz.background = null
+            btnModeQuiz.setTextColor(inactiveColor)
+        }
+    }
+
+    private fun updateLevelUi(level: DifficultyLevel) {
+        val activeColor = ContextCompat.getColor(this, R.color.text_on_accent)
+        val inactiveColor = ContextCompat.getColor(this, R.color.text_secondary)
+
+        val pairs = listOf(
+            btnLevel1 to DifficultyLevel.LEVEL_1,
+            btnLevel2 to DifficultyLevel.LEVEL_2,
+            btnLevel3 to DifficultyLevel.LEVEL_3
+        )
+        for ((btn, item) in pairs) {
+            if (item == level) {
+                btn.setBackgroundResource(R.drawable.bg_segment_active)
+                btn.setTextColor(activeColor)
+            } else {
+                btn.background = null
+                btn.setTextColor(inactiveColor)
+            }
+        }
+    }
+
     private fun updateThemeButtonIcon() {
         val iconRes = if (prefs.themeMode == SempoaPrefs.THEME_DARK) {
             R.drawable.ic_theme_dark
@@ -195,57 +458,6 @@ class MainActivity : AppCompatActivity(), AbacusView.OnValueChangeListener {
         btnToggleLanguage.setText(
             if (prefs.language == SempoaPrefs.LANG_BM) R.string.lang_bm else R.string.lang_en
         )
-    }
-
-    private fun updateConnectionBadge() {
-        if (prefs.onlinePreferred) {
-            tvConnectionStatus.setBackgroundResource(R.drawable.bg_status_online)
-            tvConnectionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_green))
-            tvConnectionStatus.setText(R.string.status_online_ready)
-        } else {
-            tvConnectionStatus.setBackgroundResource(R.drawable.bg_status_offline)
-            tvConnectionStatus.setTextColor(ContextCompat.getColor(this, R.color.accent_gold))
-            tvConnectionStatus.setText(R.string.status_offline_ready)
-        }
-    }
-
-    private fun enterFreePlayMode() {
-        targetNumber = null
-        targetSolved = false
-        tvModeBadge.setText(R.string.mode_free_play)
-        tvBannerPrompt.setText(R.string.banner_free_prompt)
-        tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
-        btnCheckAnswer.visibility = View.GONE
-    }
-
-    private fun startRandomTargetChallenge() {
-        val maxVal = if (prefs.rodCount >= 5) 999 else 499
-        val generated = Random.nextInt(1, maxVal + 1).toLong()
-        targetNumber = generated
-        targetSolved = false
-        abacusView.resetBeads()
-
-        tvModeBadge.setText(R.string.mode_quick_target)
-        tvBannerPrompt.text = getString(R.string.banner_target_prompt, generated)
-        tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
-        tvCheckButtonLabel.setText(R.string.btn_check)
-        btnCheckAnswer.visibility = View.VISIBLE
-    }
-
-    private fun checkCurrentTargetAnswer() {
-        val target = targetNumber ?: return
-        val current = abacusView.model.getTotalValue()
-        if (current == target) {
-            targetSolved = true
-            val stars = prefs.addStar(1)
-            tvStarsCount.text = stars.toString()
-            tvBannerPrompt.text = getString(R.string.banner_target_correct, target)
-            tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.accent_green))
-            tvCheckButtonLabel.setText(R.string.btn_next)
-        } else {
-            tvBannerPrompt.text = getString(R.string.banner_target_try_again, current, target)
-            tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.accent_gold))
-        }
     }
 
     override fun onValueChanged(totalValue: Long) {

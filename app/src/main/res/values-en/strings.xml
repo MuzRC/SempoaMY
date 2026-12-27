@@ -7,24 +7,40 @@
     <string name="suanpan_desc">Suanpan (2 Top · 5 Bottom)</string>
 
     <string name="status_online_ready">AI Online</string>
+    <string name="status_checking_online">Checking AI…</string>
+    <string name="status_offline_auto">Offline · Auto</string>
     <string name="status_offline_ready">Offline</string>
     <string name="lang_bm">BM</string>
     <string name="lang_en">EN</string>
 
-    <string name="mode_free_play">Free Play</string>
-    <string name="mode_quick_target">Build Number</string>
-    <string name="banner_free_prompt">Tap or slide the beads to explore numbers!</string>
-    <string name="banner_target_prompt">Build the number %1$d on the abacus!</string>
-    <string name="banner_target_correct">Awesome! %1$d is correct! (+1 ★)</string>
-    <string name="banner_target_try_again">Almost there! Current value is %1$d, try making %2$d.</string>
+    <string name="mode_quiz">Quiz</string>
+    <string name="mode_free_play">Free</string>
+    <string name="level_1_short">L1</string>
+    <string name="level_2_short">L2</string>
+    <string name="level_3_short">L3</string>
+
+    <string name="banner_free_prompt">Free Play — tap or slide the beads to explore numbers!</string>
+    <string name="banner_loading_ai">Generating smart questions from AI…</string>
+    <string name="banner_quiz_correct">Awesome! %1$d is correct! (+%2$d ★)</string>
+    <string name="banner_quiz_try_again">Not quite yet! Current value is %1$d — try again or tap Hint.</string>
+
+    <string name="source_tag_ai">AI</string>
+    <string name="source_tag_offline">Offline</string>
+
+    <string name="toast_status_online">AI Online mode active (Gemini 3.5 Flash Lite).</string>
+    <string name="toast_status_checking">Connecting to AI Online…</string>
+    <string name="toast_status_offline_auto">Auto Offline fallback. Retesting AI Online connection…</string>
+    <string name="toast_status_no_key">API Key (BYOK) not set yet — using automatic Offline questions.</string>
+    <string name="toast_status_forced_offline">Offline mode is manually selected.</string>
 
     <string name="value_label">Current Value</string>
     <string name="value_zero_desc">Zero — touch any bead to start counting</string>
 
     <string name="btn_reset">Reset</string>
-    <string name="btn_random">Random</string>
+    <string name="btn_hint">Hint</string>
     <string name="btn_check">Check</string>
     <string name="btn_next">Next</string>
+    <string name="btn_start_quiz">Start Quiz</string>
 
     <!-- Place Value Labels (5 rods) -->
     <string name="place_ten_thousands">10 Th</string>
@@ -49,7 +65,7 @@
     <string name="settings_rods_4">4 Rods (0 – 9,999)</string>
     <string name="settings_rods_5">5 Rods (0 – 99,999)</string>
     <string name="settings_haptic_label">Bead Touch Vibration</string>
-    <string name="settings_phase_note">Phase 1: Interactive Abacus &amp; Dual Theme. AI Question Engine (BYOK) arrives in Phase 2.</string>
+    <string name="settings_phase_note">Phase 2: Hybrid Question Engine (BYOK AI Online + Offline Auto-Recovery) active. Full API Key &amp; Parent Settings arrive in Phase 3.</string>
     <string name="btn_close">Close</string>
 
     <string name="cd_toggle_theme">Toggle Theme</string>
