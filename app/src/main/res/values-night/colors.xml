@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cyber Sapphire Kids (Glossy Dark Default) -->
+    <color name="bg_canvas">#060B18</color>
+    <color name="bg_surface">#111C33</color>
+    <color name="bg_surface_elevated">#1A2B4C</color>
+    <color name="stroke_card">#263B63</color>
+    <color name="stroke_glow">#38BDF8</color>
+
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_on_accent">#FFFFFF</color>
+    <color name="text_on_gold">#0F172A</color>
+
+    <color name="accent_cyan">#0EA5E9</color>
+    <color name="accent_cyan_dark">#1D4ED8</color>
+    <color name="accent_gold">#FBBF24</color>
+    <color name="accent_gold_dark">#D97706</color>
+    <color name="accent_green">#22C55E</color>
+    <color name="accent_green_bg">#123426</color>
+    <color name="accent_amber_bg">#33240B</color>
+    <color name="accent_red">#EF4444</color>
+
+    <!-- Abacus Canvas Colors (Cyber Sapphire) -->
+    <color name="abacus_frame_outer">#11203D</color>
+    <color name="abacus_frame_inner">#081022</color>
+    <color name="abacus_frame_border">#2B4C82</color>
+    <color name="abacus_rod">#475569</color>
+    <color name="abacus_rod_highlight">#64748B</color>
+    <color name="abacus_beam">#183159</color>
+    <color name="abacus_beam_border">#38BDF8</color>
+    <color name="abacus_dot">#FBBF24</color>
+
+    <color name="bead_heaven_inactive_top">#855A18</color>
+    <color name="bead_heaven_inactive_bot">#52340B</color>
+    <color name="bead_heaven_active_top">#FDE047</color>
+    <color name="bead_heaven_active_bot">#D97706</color>
+
+    <color name="bead_earth_inactive_top">#1E3A5F</color>
+    <color name="bead_earth_inactive_bot">#10233D</color>
+    <color name="bead_earth_active_top">#38BDF8</color>
+    <color name="bead_earth_active_bot">#0284C7</color>
+
+    <color name="bead_digit_pill_bg">#162442</color>
+    <color name="bead_digit_pill_active_bg">#11385A</color>
+    <color name="bead_digit_text">#94A3B8</color>
+    <color name="bead_digit_active_text">#38BDF8</color>
+    <color name="bead_label_text">#94A3B8</color>
+
+    <color name="ic_launcher_bg">#060B18</color>
+</resources>

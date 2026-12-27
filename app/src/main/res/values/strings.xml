@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SempoaMY</string>
+    <string name="soroban_label">Soroban</string>
+    <string name="suanpan_label">Suanpan</string>
+    <string name="soroban_desc">Soroban (1 Atas · 4 Bawah)</string>
+    <string name="suanpan_desc">Suanpan (2 Atas · 5 Bawah)</string>
+
+    <string name="status_online_ready">AI Online</string>
+    <string name="status_offline_ready">Offline</string>
+    <string name="lang_bm">BM</string>
+    <string name="lang_en">EN</string>
+
+    <string name="mode_free_play">Mod Bebas</string>
+    <string name="mode_quick_target">Susun Nombor</string>
+    <string name="banner_free_prompt">Tolak atau sentuh manik untuk meneroka nombor!</string>
+    <string name="banner_target_prompt">Susun nombor %1$d pada sempoa!</string>
+    <string name="banner_target_correct">Tahniah! Betul %1$d! (+1 ★)</string>
+    <string name="banner_target_try_again">Hampir tepat! Nilai semasa %1$d, cuba susun %2$d.</string>
+
+    <string name="value_label">Nilai Semasa</string>
+    <string name="value_zero_desc">Sifar — sentuh manik untuk mula mengira</string>
+
+    <string name="btn_reset">Reset</string>
+    <string name="btn_random">Nombor Rawak</string>
+    <string name="btn_check">Semak</string>
+    <string name="btn_next">Seterusnya</string>
+
+    <!-- Place Value Labels (5 rods) -->
+    <string name="place_ten_thousands">P.Ribu</string>
+    <string name="place_thousands">Ribu</string>
+    <string name="place_hundreds">Ratus</string>
+    <string name="place_tens">Puluh</string>
+    <string name="place_ones">Sa</string>
+
+    <string name="place_word_ten_thousands">Puluh Ribu</string>
+    <string name="place_word_thousands">Ribu</string>
+    <string name="place_word_hundreds">Ratus</string>
+    <string name="place_word_tens">Puluh</string>
+    <string name="place_word_ones">Sa</string>
+
+    <!-- Quick Settings Dialog -->
+    <string name="settings_title">Tetapan SempoaMY</string>
+    <string name="settings_theme_label">Tema Paparan</string>
+    <string name="settings_theme_dark">Cyber Sapphire (Gelap)</string>
+    <string name="settings_theme_light">Soft Day (Cerah)</string>
+    <string name="settings_lang_label">Bahasa Aplikasi</string>
+    <string name="settings_rods_label">Bilangan Tiang Sempoa</string>
+    <string name="settings_rods_4">4 Tiang (0 – 9,999)</string>
+    <string name="settings_rods_5">5 Tiang (0 – 99,999)</string>
+    <string name="settings_haptic_label">Getaran Sentuhan Manik</string>
+    <string name="settings_phase_note">Fasa 1: Asas Sempoa Interaktif &amp; Dwi-Tema. Enjin Soalan AI (BYOK) akan aktif pada Fasa 2.</string>
+    <string name="btn_close">Tutup</string>
+
+    <string name="cd_toggle_theme">Tukar Tema</string>
+    <string name="cd_open_settings">Buka Tetapan</string>
+    <string name="cd_reset_beads">Reset Manik</string>
+</resources>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SempoaMY</string>
+    <string name="soroban_label">Soroban</string>
+    <string name="suanpan_label">Suanpan</string>
+    <string name="soroban_desc">Soroban (1 Top · 4 Bottom)</string>
+    <string name="suanpan_desc">Suanpan (2 Top · 5 Bottom)</string>
+
+    <string name="status_online_ready">AI Online</string>
+    <string name="status_offline_ready">Offline</string>
+    <string name="lang_bm">BM</string>
+    <string name="lang_en">EN</string>
+
+    <string name="mode_free_play">Free Play</string>
+    <string name="mode_quick_target">Build Number</string>
+    <string name="banner_free_prompt">Tap or slide the beads to explore numbers!</string>
+    <string name="banner_target_prompt">Build the number %1$d on the abacus!</string>
+    <string name="banner_target_correct">Awesome! %1$d is correct! (+1 ★)</string>
+    <string name="banner_target_try_again">Almost there! Current value is %1$d, try making %2$d.</string>
+
+    <string name="value_label">Current Value</string>
+    <string name="value_zero_desc">Zero — touch any bead to start counting</string>
+
+    <string name="btn_reset">Reset</string>
+    <string name="btn_random">Random</string>
+    <string name="btn_check">Check</string>
+    <string name="btn_next">Next</string>
+
+    <!-- Place Value Labels (5 rods) -->
+    <string name="place_ten_thousands">10 Th</string>
+    <string name="place_thousands">Th</string>
+    <string name="place_hundreds">H</string>
+    <string name="place_tens">T</string>
+    <string name="place_ones">O</string>
+
+    <string name="place_word_ten_thousands">Ten Thousands</string>
+    <string name="place_word_thousands">Thousands</string>
+    <string name="place_word_hundreds">Hundreds</string>
+    <string name="place_word_tens">Tens</string>
+    <string name="place_word_ones">Ones</string>
+
+    <!-- Quick Settings Dialog -->
+    <string name="settings_title">SempoaMY Settings</string>
+    <string name="settings_theme_label">Display Theme</string>
+    <string name="settings_theme_dark">Cyber Sapphire (Dark)</string>
+    <string name="settings_theme_light">Soft Day (Light)</string>
+    <string name="settings_lang_label">App Language</string>
+    <string name="settings_rods_label">Abacus Columns</string>
+    <string name="settings_rods_4">4 Rods (0 – 9,999)</string>
+    <string name="settings_rods_5">5 Rods (0 – 99,999)</string>
+    <string name="settings_haptic_label">Bead Touch Vibration</string>
+    <string name="settings_phase_note">Phase 1: Interactive Abacus &amp; Dual Theme. AI Question Engine (BYOK) arrives in Phase 2.</string>
+    <string name="btn_close">Close</string>
+
+    <string name="cd_toggle_theme">Toggle Theme</string>
+    <string name="cd_open_settings">Open Settings</string>
+    <string name="cd_reset_beads">Reset Beads</string>
+</resources>
