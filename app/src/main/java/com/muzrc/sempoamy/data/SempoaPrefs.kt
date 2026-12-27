@@ -30,6 +30,10 @@ class SempoaPrefs(context: Context) {
         get() = prefs.getBoolean(KEY_HAPTICS, true)
         set(value) = prefs.edit().putBoolean(KEY_HAPTICS, value).apply()
 
+    var soundEnabled: Boolean
+        get() = prefs.getBoolean(KEY_SOUND, true)
+        set(value) = prefs.edit().putBoolean(KEY_SOUND, value).apply()
+
     var starsCount: Int
         get() = prefs.getInt(KEY_STARS, 0)
         set(value) = prefs.edit().putInt(KEY_STARS, value.coerceAtLeast(0)).apply()
@@ -69,6 +73,7 @@ class SempoaPrefs(context: Context) {
         private const val KEY_ABACUS_TYPE = "abacus_type"
         private const val KEY_ROD_COUNT = "rod_count"
         private const val KEY_HAPTICS = "haptics_enabled"
+        private const val KEY_SOUND = "sound_enabled"
         private const val KEY_STARS = "stars_count"
         private const val KEY_ONLINE_PREFERRED = "online_preferred"
         private const val KEY_GEMINI_API_KEY = "gemini_api_key_byok"

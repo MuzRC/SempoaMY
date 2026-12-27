@@ -32,6 +32,7 @@ class AbacusView @JvmOverloads constructor(
 
     val model = AbacusModel()
     var onValueChangeListener: OnValueChangeListener? = null
+    var onBeadMovedSound: (() -> Unit)? = null
     var hapticsEnabled: Boolean = true
 
     private var placeLabels: List<String> = emptyList()
@@ -220,7 +221,6 @@ class AbacusView @JvmOverloads constructor(
         val innerHeight = innerRect.height().coerceAtLeast(100f)
         val beamHeight = (12f * density).coerceAtMost(innerHeight * 0.08f)
 
-        // Proportionally allocate upper deck vs lower deck depending on Soroban (1:4) vs Suanpan (2:5)
         val heavenRatio = if (model.abacusType == AbacusType.SUANPAN) 0.34f else 0.28f
         val beamTop = innerRect.top + (innerHeight - beamHeight) * heavenRatio
         beamRect.set(innerRect.left, beamTop, innerRect.right, beamTop + beamHeight)
@@ -274,7 +274,6 @@ class AbacusView @JvmOverloads constructor(
         val density = resources.displayMetrics.density
         var stillAnimating = false
 
-        // Advance bead animations
         for (c in 0 until model.rodCount) {
             val rod = model.getRod(c)
             for (i in 0 until model.abacusType.maxHeaven) {
@@ -361,7 +360,6 @@ class AbacusView @JvmOverloads constructor(
             val rx = getRodX(c)
             val rod = model.getRod(c)
 
-            // Heaven beads
             for (i in 0 until model.abacusType.maxHeaven) {
                 val progress = heavenAnim[c][i]
                 val cy = getHeavenBeadCenterY(c, i, progress)
@@ -376,7 +374,6 @@ class AbacusView @JvmOverloads constructor(
                 )
             }
 
-            // Earth beads
             for (i in 0 until model.abacusType.maxEarth) {
                 val progress = earthAnim[c][i]
                 val cy = getEarthBeadCenterY(c, i, progress)
@@ -418,11 +415,9 @@ class AbacusView @JvmOverloads constructor(
         val halfH = beadHeight * 0.5f
         val density = resources.displayMetrics.density
 
-        // Subtle drop shadow
         tempRect.set(cx - halfW + 1f * density, cy - halfH + 2.5f * density, cx + halfW + 1f * density, cy + halfH + 2.5f * density)
         canvas.drawOval(tempRect, paintBeadShadow)
 
-        // Gradient fill
         paintBead.shader = LinearGradient(
             cx, cy - halfH,
             cx, cy + halfH,
@@ -432,7 +427,6 @@ class AbacusView @JvmOverloads constructor(
         )
 
         if (model.abacusType == AbacusType.SOROBAN) {
-            // Sleek faceted biconical Soroban bead shape
             val bevelX = halfW * 0.68f
             beadPath.reset()
             beadPath.moveTo(cx - halfW, cy)
@@ -450,7 +444,6 @@ class AbacusView @JvmOverloads constructor(
                 canvas.drawPath(beadPath, paintStroke)
             }
         } else {
-            // Classic plump rounded Suanpan bead shape
             tempRect.set(cx - halfW, cy - halfH, cx + halfW, cy + halfH)
             canvas.drawRoundRect(tempRect, halfH, halfH, paintBead)
 
@@ -461,7 +454,6 @@ class AbacusView @JvmOverloads constructor(
             }
         }
 
-        // Specular glossy highlight on top half of bead
         tempRect.set(
             cx - halfW * 0.52f,
             cy - halfH * 0.72f,
@@ -491,14 +483,12 @@ class AbacusView @JvmOverloads constructor(
                 val dy = event.y - downY
                 if (abs(dy) >= touchSlop) {
                     val changed = if (activeIsHeaven) {
-                        // Drag down -> activate toward beam; drag up -> deactivate away from beam
                         if (dy > 0) {
                             model.setHeavenActive(activeCol, activeBeadIndex + 1)
                         } else {
                             model.setHeavenActive(activeCol, activeBeadIndex)
                         }
                     } else {
-                        // Drag up -> activate toward beam; drag down -> deactivate away from beam
                         if (dy < 0) {
                             model.setEarthActive(activeCol, activeBeadIndex + 1)
                         } else {
@@ -556,6 +546,7 @@ class AbacusView @JvmOverloads constructor(
         if (hapticsEnabled) {
             performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
         }
+        onBeadMovedSound?.invoke()
     }
 
     private fun hitTestBead(x: Float, y: Float): Triple<Int, Boolean, Int>? {

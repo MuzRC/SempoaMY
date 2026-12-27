@@ -30,8 +30,8 @@
     <string name="toast_status_online">AI Online mode active (Gemini 3.5 Flash Lite).</string>
     <string name="toast_status_checking">Connecting to AI Online…</string>
     <string name="toast_status_offline_auto">Auto Offline fallback. Retesting AI Online connection…</string>
-    <string name="toast_status_no_key">API Key (BYOK) not set yet — using automatic Offline questions.</string>
-    <string name="toast_status_forced_offline">Offline mode is manually selected.</string>
+    <string name="toast_status_no_key">API Key (BYOK) not set — open Parent Zone in Settings to add it.</string>
+    <string name="toast_status_forced_offline">Offline mode is manually selected in Parent Zone.</string>
 
     <string name="value_label">Current Value</string>
     <string name="value_zero_desc">Zero — touch any bead to start counting</string>
@@ -41,6 +41,12 @@
     <string name="btn_check">Check</string>
     <string name="btn_next">Next</string>
     <string name="btn_start_quiz">Start Quiz</string>
+    <string name="btn_close">Close</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_show">Show</string>
+    <string name="btn_hide">Hide</string>
+    <string name="btn_unlock">Unlock</string>
 
     <!-- Place Value Labels (5 rods) -->
     <string name="place_ten_thousands">10 Th</string>
@@ -55,8 +61,11 @@
     <string name="place_word_tens">Tens</string>
     <string name="place_word_ones">Ones</string>
 
-    <!-- Quick Settings Dialog -->
+    <!-- Quick Settings & Stats -->
     <string name="settings_title">SempoaMY Settings</string>
+    <string name="stat_today_label">Today</string>
+    <string name="stat_streak_label">Day Streak</string>
+    <string name="stat_total_label">Total Solved</string>
     <string name="settings_theme_label">Display Theme</string>
     <string name="settings_theme_dark">Cyber Sapphire (Dark)</string>
     <string name="settings_theme_light">Soft Day (Light)</string>
@@ -64,9 +73,60 @@
     <string name="settings_rods_label">Abacus Columns</string>
     <string name="settings_rods_4">4 Rods (0 – 9,999)</string>
     <string name="settings_rods_5">5 Rods (0 – 99,999)</string>
+    <string name="settings_sound_label">Bead Click &amp; Reward Sounds</string>
     <string name="settings_haptic_label">Bead Touch Vibration</string>
-    <string name="settings_phase_note">Phase 2: Hybrid Question Engine (BYOK AI Online + Offline Auto-Recovery) active. Full API Key &amp; Parent Settings arrive in Phase 3.</string>
-    <string name="btn_close">Close</string>
+    <string name="btn_open_parent_zone">Parent &amp; AI Zone (BYOK)</string>
+
+    <!-- Parent & BYOK AI Settings -->
+    <string name="parent_zone_title">Parent &amp; AI Zone (BYOK)</string>
+    <string name="parent_zone_subtitle">Your API key is stored locally on this device only.</string>
+    <string name="parent_online_switch_label">AI Online Questions (Default)</string>
+    <string name="parent_online_hint_on">Active: Uses Gemini AI when online and auto-retests if offline.</string>
+    <string name="parent_online_hint_off">Disabled: Forces 100% Offline mode with zero network calls.</string>
+    <string name="parent_byok_title">Gemini API Key (BYOK)</string>
+    <string name="parent_byok_hint">Paste your AIza… Gemini key here</string>
+    <string name="btn_test_key">Test Key</string>
+    <string name="btn_delete_key">Delete</string>
+    <string name="parent_key_saved_msg">API key saved. AI Online mode is ready to use.</string>
+    <string name="parent_key_cleared_msg">API key removed. App will use automatic Offline generator.</string>
+    <string name="parent_test_empty_key">Please enter a Gemini API Key first.</string>
+    <string name="parent_test_running">Testing connection to Gemini 3.5 Flash Lite…</string>
+    <string name="parent_test_success">Success! API key is valid, saved &amp; ready for AI questions.</string>
+    <string name="parent_test_auth_error">Failed: Invalid or unauthorized API key (HTTP 400/401/403).</string>
+    <string name="parent_test_rate_limit">Temporary quota limit reached (HTTP 429). Try again soon.</string>
+    <string name="parent_test_network_error">Connection failed. Please check your tablet internet connection.</string>
+
+    <string name="parent_cache_title">AI Question Cache</string>
+    <string name="parent_cache_count">Saved queue: %1$d questions</string>
+    <string name="btn_clear_cache">Clear Cache</string>
+    <string name="parent_cache_cleared_toast">AI question cache cleared.</string>
+
+    <string name="parent_pin_title">Parent PIN Lock</string>
+    <string name="parent_pin_status_on">4-digit PIN active (protected)</string>
+    <string name="parent_pin_status_off">No PIN configured</string>
+    <string name="btn_set_pin">Set PIN</string>
+    <string name="btn_change_pin">Change PIN</string>
+    <string name="btn_remove_pin">Remove</string>
+
+    <string name="btn_reset_progress">Reset Kid Progress</string>
+    <string name="reset_progress_confirm_title">Reset Progress?</string>
+    <string name="reset_progress_confirm_msg">All stars, total solved count, and daily streak will be reset to 0.</string>
+    <string name="reset_progress_done_toast">Stars &amp; streak progress has been reset.</string>
+
+    <!-- PIN Dialog -->
+    <string name="pin_unlock_title">Enter Parent PIN</string>
+    <string name="pin_unlock_subtitle">Type the 4-digit PIN to open Parent &amp; AI Zone.</string>
+    <string name="pin_setup_title">Set Parent PIN</string>
+    <string name="pin_change_title">Change Parent PIN</string>
+    <string name="pin_setup_subtitle">Choose a 4-digit code to protect API settings &amp; progress.</string>
+    <string name="pin_hint_enter">4-digit PIN</string>
+    <string name="pin_hint_confirm">Confirm 4-digit PIN</string>
+    <string name="pin_error_format">Please enter exactly 4 numeric digits.</string>
+    <string name="pin_error_mismatch">Confirmation PIN does not match.</string>
+    <string name="pin_error_wrong">Incorrect PIN. Attempts left: %1$d.</string>
+    <string name="pin_error_locked">Too many wrong attempts. Please wait %1$d seconds.</string>
+    <string name="pin_saved_toast">Parent PIN saved successfully.</string>
+    <string name="pin_removed_toast">Parent PIN removed.</string>
 
     <string name="cd_toggle_theme">Toggle Theme</string>
     <string name="cd_open_settings">Open Settings</string>

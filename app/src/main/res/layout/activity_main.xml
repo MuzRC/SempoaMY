@@ -37,7 +37,7 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="34dp"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="10dp"
             android:background="@drawable/bg_segment_container"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -49,8 +49,8 @@
                 android:layout_height="match_parent"
                 android:background="@drawable/bg_segment_active"
                 android:gravity="center"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
+                android:paddingStart="11dp"
+                android:paddingEnd="11dp"
                 android:text="@string/soroban_label"
                 android:textColor="@color/text_on_accent"
                 android:textSize="12sp"
@@ -61,8 +61,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
+                android:paddingStart="11dp"
+                android:paddingEnd="11dp"
                 android:text="@string/suanpan_label"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp"
@@ -73,7 +73,7 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="34dp"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="6dp"
             android:background="@drawable/bg_segment_container"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -120,14 +120,14 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
             android:text="@string/status_online_ready"
             android:textColor="@color/accent_green"
             android:textSize="11sp"
             android:textStyle="bold" />
 
-        <!-- Stars Counter -->
+        <!-- Daily Streak Counter -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="32dp"
@@ -135,8 +135,36 @@
             android:background="@drawable/bg_pill_surface"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="9dp"
-            android:paddingEnd="10dp">
+            android:paddingStart="8dp"
+            android:paddingEnd="9dp">
+
+            <ImageView
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_streak" />
+
+            <TextView
+                android:id="@+id/tvStreakCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:text="0"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Stars Counter -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/bg_pill_surface"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="9dp">
 
             <ImageView
                 android:layout_width="15dp"
@@ -148,7 +176,7 @@
                 android:id="@+id/tvStarsCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
+                android:layout_marginStart="3dp"
                 android:text="0"
                 android:textColor="@color/accent_gold"
                 android:textSize="13sp"
@@ -158,9 +186,9 @@
         <!-- Language Switch Pill (BM / EN) -->
         <TextView
             android:id="@+id/btnToggleLanguage"
-            android:layout_width="38dp"
+            android:layout_width="36dp"
             android:layout_height="32dp"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="5dp"
             android:background="@drawable/bg_pill_surface"
             android:gravity="center"
             android:text="@string/lang_bm"
@@ -173,7 +201,7 @@
             android:id="@+id/btnToggleTheme"
             android:layout_width="34dp"
             android:layout_height="34dp"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="5dp"
             android:background="@drawable/bg_pill_surface"
             android:contentDescription="@string/cd_toggle_theme"
             android:padding="6dp"
@@ -185,7 +213,7 @@
             android:id="@+id/btnSettings"
             android:layout_width="34dp"
             android:layout_height="34dp"
-            android:layout_marginStart="6dp"
+            android:layout_marginStart="5dp"
             android:background="@drawable/bg_pill_surface"
             android:contentDescription="@string/cd_open_settings"
             android:padding="6dp"

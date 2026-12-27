@@ -10,7 +10,7 @@ SDK           : compileSdk 35 | targetSdk 35 | minSdk 26
 Bahasa UI     : Dwibahasa (Bahasa Melayu Lalai & Bahasa Inggeris, Tukar Terus di UI Utama)
 Tema UI       : Dwi-Tema (Cyber Sapphire Kids Gelap Lalai & Soft Day Cerah)
 Jenis Sempoa  : Soroban (1 Atas, 4 Bawah) & Suanpan (2 Atas, 5 Bawah) — Tukar Bila-Bila Masa di UI Utama
-Status Projek : FASA 2 SELESAI (Enjin Soalan Hibrid BYOK Online Default + Offline Auto-Fallback & Auto-Recovery)
+Status Projek : FASA 3 SELESAI (Zon Ibu Bapa & BYOK, Kunci PIN SHA-256, Bunyi Manik Ringan & Streak Harian)
 
 ------------------------------------------------------------
 0. PERATURAN TERAS SESI (DILARANG DIPADAM)
@@ -31,27 +31,22 @@ Status Projek : FASA 2 SELESAI (Enjin Soalan Hibrid BYOK Online Default + Offlin
 ------------------------------------------------------------
 - Rangka Projek & UI Utama Ringan (FASA 1 - SELESAI):
   * Android Native Kotlin + XML View ringan tanpa Compose, sasaran orientasi sensorLandscape mesra tablet kanak-kanak.
-  * Dwi-Tema automatik menggunakan values-night/colors.xml (Cyber Sapphire Kids Gelap lalai) dan values/colors.xml (Soft Day Cerah), boleh ditukar terus di bar atas UI utama atau dialog tetapan.
-  * Dwibahasa (Bahasa Melayu lalai dalam values/strings.xml & Bahasa Inggeris dalam values-en/strings.xml) dengan LocaleHelper.kt untuk pertukaran segera di UI utama.
-  * Pilihan Jenis Sempoa (Soroban 1:4 vs Suanpan 2:5) terus di bar atas UI utama; menukar jenis sempoa mengekalkan nilai semasa secara automatik.
-  * Kanvas Sempoa Interaktif (AbacusView.kt) menyokong sentuhan tap & seret menegak (drag), animasi lancar 60fps, bentuk manik berbeza (faceted Soroban vs bulat klasik Suanpan), paparan digit setiap tiang, label nilai tempat dwibahasa, getaran sentuhan pilihan, pilihan 4 atau 5 tiang, dan kiraan Bintang.
+  * Dwi-Tema (Cyber Sapphire Kids Gelap lalai & Soft Day Cerah) + Dwibahasa (BM/EN) terus di UI utama.
+  * Pilihan Jenis Sempoa (Soroban 1:4 vs Suanpan 2:5) terus di bar atas UI utama; kanvas interaktif tap + seret menegak + animasi lancar + 4/5 tiang.
 - Enjin Soalan Hibrid BYOK Online Default + Offline Auto-Fallback & Auto-Recovery (FASA 2 - SELESAI):
-  * QuestionModels.kt: model AbacusQuestion, DifficultyLevel (Tahap 1: 1-30, Tahap 2: 10-99, Tahap 3: 25-999), QuestionSource, dan EngineConnectionState.
-  * GeminiQuestionClient.kt: klien ringan berasaskan HttpURLConnection ke model Gemini 3.5 Flash Lite (x-goog-api-key BYOK, tanpa kunci keras dalam APK), menjana batch 10 soalan JSON ketat + pengesahan julat jawapan + fungsi testConnection().
-  * QuestionCacheStore.kt: simpanan cache tempatan per bahasa & tahap (sempoamy_question_cache) untuk respons segera 0ms dan prefetch latar belakang bila baki cache <= 3.
-  * OfflineQuestionGenerator.kt: penjana algoritma automatik tempatan (Tahap 1-3, dwibahasa BM/EN dengan templat cerita harian & operasi asas/campur) sebagai sandaran senyap.
-  * AbacusHintBuilder.kt: penjana petunjuk (hint) langkah demi langkah tolak manik Soroban/Suanpan mengikut nilai tempat dalam BM & EN.
-  * HybridQuestionEngine.kt: orkestrasi Online Default + Offline Auto-Fallback + Auto-Recovery melalui ConnectivityManager.NetworkCallback dan ujian berkala setiap 5 soalan offline / tamat cooldown (tidak menguji internet jika mod Offline dipaksa secara manual).
-  * MainActivity.kt & activity_main.xml: suis Mod Kuiz vs Mod Bebas, pemilih Tahap (T1/T2/T3), lencana status klik-untuk-uji semula, jalur Petunjuk (Hint) boleh tutup-buka yang bertukar ikut jenis sempoa, ganjaran Bintang mengikut tahap, dan paparan ungkapan matematik.
-- Tetapan Ibu Bapa, BYOK & Bunyi Manik (FASA 3 - PERANCANGAN):
-  * Ruangan masukkan/simpan/uji kunci Gemini API (BYOK), kunci PIN ibu bapa pilihan, suis paksa Online/Offline, kesan bunyi manik ringan, dan rekod kemajuan/bintang harian.
+  * GeminiQuestionClient.kt (BYOK Gemini 3.5 Flash Lite batch 10 soalan JSON), QuestionCacheStore.kt, OfflineQuestionGenerator.kt (Tahap 1-3 dwibahasa), AbacusHintBuilder.kt, HybridQuestionEngine.kt (Auto-Recovery melalui NetworkCallback & ujian berkala semasa Offline automatik).
+- Zon Ibu Bapa, BYOK, Kunci PIN, Bunyi Manik & Streak Harian (FASA 3 - SELESAI):
+  * ParentAiSettingsDialog.kt + dialog_parent_ai_settings.xml: suis AI Online (Default) vs Paksa Offline, input Kunci Gemini API (BYOK) dengan butang Lihat/Sorok, Simpan, Uji Kunci (async terus ke Gemini 3.5 Flash Lite), Padam, paparan & kosongkan Cache Soalan AI, pengurusan PIN Ibu Bapa, dan Reset Kemajuan dengan pengesahan.
+  * ParentPinSecurity.kt & ParentPinDialog.kt: perlindungan PIN 4-digit berasaskan SHA-256 + SecureRandom salt dengan sekatan 30 saat selepas 5 percubaan salah.
+  * BeadSoundEngine.kt: enjin bunyi ringan SoundPool tanpa fail audio luaran (mensintesis WAV klik manik, reset, ganjaran jawapan betul, dan nada cuba lagi secara langsung ke cache peranti).
+  * DailyStatsManager.kt: penjejak soalan selesai hari ini, streak harian berturut-turut, dan streak terbaik, dipaparkan pada bar atas UI utama serta kad statistik dalam Tetapan.
 - Sistem In-App Updater (FASA 4 - PERANCANGAN):
-  * Semakan version.json di repo MuzRC/SempoaMY, muat turun Foreground Service (dataSync + WakeLock + WifiLock) terus-menerus walaupun skrin padam, dan auto-install melalui FileProvider anti install-freeze.
+  * Semakan version.json di repo MuzRC/SempoaMY (dalam Zon Ibu Bapa), muat turun Foreground Service (dataSync + WakeLock + WifiLock) terus-menerus walaupun skrin padam, dan auto-install melalui FileProvider anti install-freeze.
 - GitHub Actions CI/CD & Finalisasi R8 (FASA 5 - FASA AKHIR):
   * Jana .github/workflows/build-apk.yml (Java 21, Gradle 8.9, 5 Actions Secrets, release notes Gemini 3.5 Flash Lite, zipalign + apksigner, GitHub Releases, kemaskini automatik version.json, upload artifact) dan pemuktamadan proguard-rules.pro.
 
 ------------------------------------------------------------
-2. STRUKTUR DIREKTORI SEMASA (FASA 2)
+2. STRUKTUR DIREKTORI SEMASA (FASA 3)
 ------------------------------------------------------------
 SempoaMY/
 ├── .gitignore
@@ -67,7 +62,10 @@ SempoaMY/
         ├── java/com/muzrc/sempoamy/
         │   ├── MainActivity.kt
         │   ├── SempoaApp.kt
+        │   ├── audio/
+        │   │   └── BeadSoundEngine.kt
         │   ├── data/
+        │   │   ├── DailyStatsManager.kt
         │   │   └── SempoaPrefs.kt
         │   ├── engine/
         │   │   ├── AbacusHintBuilder.kt
@@ -78,17 +76,23 @@ SempoaMY/
         │   ├── model/
         │   │   ├── AbacusModel.kt
         │   │   └── QuestionModels.kt
+        │   ├── security/
+        │   │   └── ParentPinSecurity.kt
         │   ├── ui/
-        │   │   └── AbacusView.kt
+        │   │   ├── AbacusView.kt
+        │   │   ├── ParentAiSettingsDialog.kt
+        │   │   └── ParentPinDialog.kt
         │   └── util/
         │       └── LocaleHelper.kt
         └── res/
             ├── drawable/
+            │   ├── bg_btn_danger.xml
             │   ├── bg_btn_gold.xml
             │   ├── bg_btn_primary.xml
             │   ├── bg_btn_secondary.xml
             │   ├── bg_card_frosted.xml
             │   ├── bg_hint_bar.xml
+            │   ├── bg_input_field.xml
             │   ├── bg_pill_surface.xml
             │   ├── bg_segment_active.xml
             │   ├── bg_segment_container.xml
@@ -101,14 +105,18 @@ SempoaMY/
             │   ├── ic_hint.xml
             │   ├── ic_launcher_background.xml
             │   ├── ic_launcher_foreground.xml
+            │   ├── ic_lock.xml
             │   ├── ic_next.xml
             │   ├── ic_reset.xml
             │   ├── ic_settings.xml
             │   ├── ic_star_gold.xml
+            │   ├── ic_streak.xml
             │   ├── ic_theme_dark.xml
             │   └── ic_theme_light.xml
             ├── layout/
             │   ├── activity_main.xml
+            │   ├── dialog_parent_ai_settings.xml
+            │   ├── dialog_parent_pin.xml
             │   └── dialog_quick_settings.xml
             ├── mipmap-anydpi-v26/
             │   ├── ic_launcher.xml
@@ -127,35 +135,40 @@ SempoaMY/
 ------------------------------------------------------------
 [SUDAH DILAKSANAKAN]
 - FASA 1 (SELESAI): Rangka projek Android SempoaMY (Kotlin + XML View ringan), Dwi-Tema, Dwibahasa (BM/EN), pilihan pantas Soroban & Suanpan di UI utama, enjin model & kanvas sempoa interaktif, dialog tetapan pantas, dan handoff.txt.
-- FASA 2 (SELESAI): Enjin Soalan Hibrid lengkap — QuestionModels.kt, AbacusHintBuilder.kt, OfflineQuestionGenerator.kt (Tahap 1-3 dwibahasa), QuestionCacheStore.kt, GeminiQuestionClient.kt (BYOK Gemini 3.5 Flash Lite batch 10 soalan JSON), HybridQuestionEngine.kt (Online Default + Offline Auto-Fallback + Auto-Recovery melalui NetworkCallback & ujian berkala), integrasi UI Mod Kuiz/Bebas, pemilih Tahap T1/T2/T3, jalur Petunjuk (Hint), kemaskini SempoaPrefs.kt & handoff.txt.
+- FASA 2 (SELESAI): Enjin Soalan Hibrid lengkap (BYOK AI Online Default Gemini 3.5 Flash Lite batch 10 soalan JSON + Cache + Penjana Offline Tahap 1-3 + Auto-Recovery + Hint + UI Kuiz/Bebas).
+- FASA 3 (SELESAI): Zon Ibu Bapa & BYOK lengkap (input/lihat/simpan/uji/padam Kunci Gemini API, suis AI Online vs Paksa Offline, pengurusan Cache AI, kunci PIN 4-digit SHA-256+salt dengan sekatan 30s, reset kemajuan anak), enjin bunyi klik manik & ganjaran SoundPool tanpa aset audio berat (BeadSoundEngine.kt), penjejak Streak & Statistik Harian (DailyStatsManager.kt), integrasi UI utama & dialog tetapan, dan handoff.txt.
 
 [SEDANG DILAKSANAKAN]
-- Ekstrak SempoaMY_Fasa2.zip ke folder repo tempatan di Termux dan push ke repositori GitHub MuzRC/SempoaMY.
+- Ekstrak SempoaMY_Fasa3.zip ke folder repo tempatan di Termux dan push ke repositori GitHub MuzRC/SempoaMY.
 
 [DALAM PERANCANGAN]
-- FASA 3: Tetapan Ibu Bapa & BYOK (input/padam/uji API key selamat, kunci PIN ibu bapa pilihan, suis paksa Online/Offline, bunyi manik ringan, rekod bintang & streak harian).
-- FASA 4: Sistem In-App Updater (manual check version.json, muat turun Foreground Service skrin padam dengan WakeLock & WifiLock, auto-install FileProvider anti install-freeze).
+- FASA 4: Sistem In-App Updater (manual check version.json di Zon Ibu Bapa, muat turun Foreground Service skrin padam dengan WakeLock & WifiLock, auto-install FileProvider anti install-freeze).
 - FASA 5 (FASA AKHIR): Penjanaan .github/workflows/build-apk.yml menggunakan 5 Actions Secrets (mengikut templat projek MuzRC) serta pengukuhan akhir R8 & handoff.txt.
 
 ------------------------------------------------------------
-4. REKOD PERUBAHAN STRUKTUR FAIL (FASA 2)
+4. REKOD PERUBAHAN STRUKTUR FAIL (FASA 3)
 ------------------------------------------------------------
 [DITAMBAH]
-- app/src/main/java/com/muzrc/sempoamy/model/QuestionModels.kt
-- app/src/main/java/com/muzrc/sempoamy/engine/AbacusHintBuilder.kt
-- app/src/main/java/com/muzrc/sempoamy/engine/OfflineQuestionGenerator.kt
-- app/src/main/java/com/muzrc/sempoamy/engine/QuestionCacheStore.kt
-- app/src/main/java/com/muzrc/sempoamy/engine/GeminiQuestionClient.kt
-- app/src/main/java/com/muzrc/sempoamy/engine/HybridQuestionEngine.kt
-- app/src/main/res/drawable/bg_hint_bar.xml
-- app/src/main/res/drawable/bg_status_checking.xml
-- app/src/main/res/drawable/ic_hint.xml
-- app/src/main/res/drawable/ic_next.xml
+- app/src/main/java/com/muzrc/sempoamy/audio/BeadSoundEngine.kt
+- app/src/main/java/com/muzrc/sempoamy/data/DailyStatsManager.kt
+- app/src/main/java/com/muzrc/sempoamy/security/ParentPinSecurity.kt
+- app/src/main/java/com/muzrc/sempoamy/ui/ParentPinDialog.kt
+- app/src/main/java/com/muzrc/sempoamy/ui/ParentAiSettingsDialog.kt
+- app/src/main/res/layout/dialog_parent_pin.xml
+- app/src/main/res/layout/dialog_parent_ai_settings.xml
+- app/src/main/res/drawable/bg_btn_danger.xml
+- app/src/main/res/drawable/bg_input_field.xml
+- app/src/main/res/drawable/ic_lock.xml
+- app/src/main/res/drawable/ic_streak.xml
 
 [DIUBAH]
 - app/src/main/java/com/muzrc/sempoamy/data/SempoaPrefs.kt
+- app/src/main/java/com/muzrc/sempoamy/ui/AbacusView.kt
+- app/src/main/java/com/muzrc/sempoamy/engine/QuestionCacheStore.kt
+- app/src/main/java/com/muzrc/sempoamy/engine/HybridQuestionEngine.kt
 - app/src/main/java/com/muzrc/sempoamy/MainActivity.kt
 - app/src/main/res/layout/activity_main.xml
+- app/src/main/res/layout/dialog_quick_settings.xml
 - app/src/main/res/values/strings.xml
 - app/src/main/res/values-en/strings.xml
 - handoff.txt

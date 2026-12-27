@@ -13,6 +13,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
+import com.muzrc.sempoamy.audio.BeadSoundEngine
+import com.muzrc.sempoamy.data.DailyStatsManager
 import com.muzrc.sempoamy.data.SempoaPrefs
 import com.muzrc.sempoamy.engine.AbacusHintBuilder
 import com.muzrc.sempoamy.engine.HybridQuestionEngine
@@ -20,7 +22,10 @@ import com.muzrc.sempoamy.model.AbacusQuestion
 import com.muzrc.sempoamy.model.AbacusType
 import com.muzrc.sempoamy.model.DifficultyLevel
 import com.muzrc.sempoamy.model.EngineConnectionState
+import com.muzrc.sempoamy.security.ParentPinSecurity
 import com.muzrc.sempoamy.ui.AbacusView
+import com.muzrc.sempoamy.ui.ParentAiSettingsDialog
+import com.muzrc.sempoamy.ui.ParentPinDialog
 import com.muzrc.sempoamy.util.LocaleHelper
 
 class MainActivity : AppCompatActivity(),
@@ -28,6 +33,9 @@ class MainActivity : AppCompatActivity(),
     HybridQuestionEngine.Listener {
 
     private lateinit var prefs: SempoaPrefs
+    private lateinit var dailyStats: DailyStatsManager
+    private lateinit var pinSecurity: ParentPinSecurity
+    private lateinit var soundEngine: BeadSoundEngine
     private lateinit var questionEngine: HybridQuestionEngine
     private lateinit var abacusView: AbacusView
 
@@ -36,6 +44,7 @@ class MainActivity : AppCompatActivity(),
     private lateinit var btnModeQuiz: TextView
     private lateinit var btnModeFree: TextView
     private lateinit var tvConnectionStatus: TextView
+    private lateinit var tvStreakCount: TextView
     private lateinit var tvStarsCount: TextView
     private lateinit var btnToggleLanguage: TextView
     private lateinit var btnToggleTheme: ImageButton
@@ -74,6 +83,9 @@ class MainActivity : AppCompatActivity(),
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        dailyStats = DailyStatsManager(this)
+        pinSecurity = ParentPinSecurity(this)
+        soundEngine = BeadSoundEngine(this)
         questionEngine = HybridQuestionEngine(this, prefs)
 
         bindViews()
@@ -85,6 +97,7 @@ class MainActivity : AppCompatActivity(),
         super.onStart()
         questionEngine.setListener(this)
         questionEngine.startMonitoring()
+        refreshCountersUi()
     }
 
     override fun onStop() {
@@ -95,6 +108,7 @@ class MainActivity : AppCompatActivity(),
     override fun onDestroy() {
         super.onDestroy()
         questionEngine.shutdown()
+        soundEngine.release()
     }
 
     private fun bindViews() {
@@ -104,6 +118,7 @@ class MainActivity : AppCompatActivity(),
         btnModeQuiz = findViewById(R.id.btnModeQuiz)
         btnModeFree = findViewById(R.id.btnModeFree)
         tvConnectionStatus = findViewById(R.id.tvConnectionStatus)
+        tvStreakCount = findViewById(R.id.tvStreakCount)
         tvStarsCount = findViewById(R.id.tvStarsCount)
         btnToggleLanguage = findViewById(R.id.btnToggleLanguage)
         btnToggleTheme = findViewById(R.id.btnToggleTheme)
@@ -128,7 +143,9 @@ class MainActivity : AppCompatActivity(),
     }
 
     private fun setupInitialState() {
+        soundEngine.isEnabled = prefs.soundEnabled
         abacusView.hapticsEnabled = prefs.hapticsEnabled
+        abacusView.onBeadMovedSound = { soundEngine.playBeadClick() }
         abacusView.setRodCount(prefs.rodCount)
         abacusView.setAbacusType(prefs.abacusType)
         abacusView.onValueChangeListener = this
@@ -137,11 +154,16 @@ class MainActivity : AppCompatActivity(),
         updateLevelUi(prefs.difficultyLevel)
         updateThemeButtonIcon()
         updateLanguageButtonLabel()
-        tvStarsCount.text = prefs.starsCount.toString()
+        refreshCountersUi()
 
         onConnectionStateChanged(questionEngine.currentState)
         enterQuizMode(loadFreshQuestion = true)
         onValueChanged(abacusView.model.getTotalValue())
+    }
+
+    private fun refreshCountersUi() {
+        tvStarsCount.text = prefs.starsCount.toString()
+        tvStreakCount.text = dailyStats.getSnapshot().currentStreak.toString()
     }
 
     private fun setupListeners() {
@@ -151,6 +173,7 @@ class MainActivity : AppCompatActivity(),
                 abacusView.setAbacusType(AbacusType.SOROBAN)
                 updateAbacusTypeUi(AbacusType.SOROBAN)
                 refreshVisibleHintForAbacusType()
+                soundEngine.playBeadClick()
             }
         }
 
@@ -160,6 +183,7 @@ class MainActivity : AppCompatActivity(),
                 abacusView.setAbacusType(AbacusType.SUANPAN)
                 updateAbacusTypeUi(AbacusType.SUANPAN)
                 refreshVisibleHintForAbacusType()
+                soundEngine.playBeadClick()
             }
         }
 
@@ -219,6 +243,7 @@ class MainActivity : AppCompatActivity(),
 
         btnResetBeads.setOnClickListener {
             abacusView.resetBeads()
+            soundEngine.playReset()
         }
 
         btnHint.setOnClickListener {
@@ -348,16 +373,19 @@ class MainActivity : AppCompatActivity(),
         val currentVal = abacusView.model.getTotalValue()
         if (currentVal == question.targetNumber) {
             currentSolved = true
+            soundEngine.playCorrect()
             val earnedStars = if (hintUsedOnCurrent) 1 else question.level.coerceIn(1, 3)
-            val totalStars = prefs.addStar(earnedStars)
+            prefs.addStar(earnedStars)
             prefs.incrementSolved()
-            tvStarsCount.text = totalStars.toString()
+            dailyStats.recordSolved()
+            refreshCountersUi()
 
             tvBannerPrompt.text = getString(R.string.banner_quiz_correct, question.targetNumber, earnedStars)
             tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.accent_green))
             ivCheckButtonIcon.setImageResource(R.drawable.ic_next)
             tvCheckButtonLabel.setText(R.string.btn_next)
         } else {
+            soundEngine.playWrong()
             tvBannerPrompt.text = getString(R.string.banner_quiz_try_again, currentVal)
             tvBannerPrompt.setTextColor(ContextCompat.getColor(this, R.color.accent_gold))
         }
@@ -484,18 +512,55 @@ class MainActivity : AppCompatActivity(),
         return parts.joinToString(" · ")
     }
 
+    private fun openParentAiZone() {
+        val showParentDialog = {
+            ParentAiSettingsDialog.show(
+                context = this,
+                prefs = prefs,
+                questionEngine = questionEngine,
+                dailyStats = dailyStats,
+                pinSecurity = pinSecurity,
+                onConfigChanged = {
+                    onConnectionStateChanged(questionEngine.currentState)
+                },
+                onProgressReset = {
+                    refreshCountersUi()
+                }
+            )
+        }
+
+        if (pinSecurity.hasPin()) {
+            ParentPinDialog.showUnlock(this, pinSecurity) {
+                showParentDialog()
+            }
+        } else {
+            showParentDialog()
+        }
+    }
+
     private fun showQuickSettingsDialog() {
         val view = LayoutInflater.from(this).inflate(R.layout.dialog_quick_settings, null)
         val dialog = AlertDialog.Builder(this)
             .setView(view)
             .create()
 
+        val tvStatToday = view.findViewById<TextView>(R.id.tvStatToday)
+        val tvStatStreak = view.findViewById<TextView>(R.id.tvStatStreak)
+        val tvStatTotalSolved = view.findViewById<TextView>(R.id.tvStatTotalSolved)
+
         val btnDark = view.findViewById<TextView>(R.id.btnDialogThemeDark)
         val btnLight = view.findViewById<TextView>(R.id.btnDialogThemeLight)
         val btnRods4 = view.findViewById<TextView>(R.id.btnDialogRods4)
         val btnRods5 = view.findViewById<TextView>(R.id.btnDialogRods5)
+        val switchSound = view.findViewById<SwitchCompat>(R.id.switchSound)
         val switchHaptics = view.findViewById<SwitchCompat>(R.id.switchHaptics)
+        val btnOpenParentZone = view.findViewById<LinearLayout>(R.id.btnOpenParentZone)
         val btnClose = view.findViewById<TextView>(R.id.btnDialogClose)
+
+        val snap = dailyStats.getSnapshot()
+        tvStatToday.text = snap.todaySolved.toString()
+        tvStatStreak.text = snap.currentStreak.toString()
+        tvStatTotalSolved.text = prefs.totalSolvedCount.toString()
 
         fun refreshHighlights() {
             val onAccent = ContextCompat.getColor(this, R.color.text_on_accent)
@@ -526,6 +591,7 @@ class MainActivity : AppCompatActivity(),
             }
         }
 
+        switchSound.isChecked = prefs.soundEnabled
         switchHaptics.isChecked = prefs.hapticsEnabled
         refreshHighlights()
 
@@ -557,9 +623,20 @@ class MainActivity : AppCompatActivity(),
             refreshHighlights()
         }
 
+        switchSound.setOnCheckedChangeListener { _, isChecked ->
+            prefs.soundEnabled = isChecked
+            soundEngine.isEnabled = isChecked
+            if (isChecked) soundEngine.playBeadClick()
+        }
+
         switchHaptics.setOnCheckedChangeListener { _, isChecked ->
             prefs.hapticsEnabled = isChecked
             abacusView.hapticsEnabled = isChecked
+        }
+
+        btnOpenParentZone.setOnClickListener {
+            dialog.dismiss()
+            openParentAiZone()
         }
 
         btnClose.setOnClickListener { dialog.dismiss() }

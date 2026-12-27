@@ -45,7 +45,6 @@ class HybridQuestionEngine(
 
     private var listener: Listener? = null
 
-    // Auto-recovery tracking while in automatic offline fallback
     @Volatile
     private var retryAfterTimestampMs: Long = 0L
 
@@ -66,7 +65,6 @@ class HybridQuestionEngine(
 
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) {
-            // Device regained network while in automatic offline fallback -> silently test online!
             if (prefs.onlinePreferred && prefs.geminiApiKey.isNotBlank()) {
                 retryAfterTimestampMs = 0L
                 triggerSilentOnlineRecovery()
@@ -106,7 +104,6 @@ class HybridQuestionEngine(
         try {
             cm.unregisterNetworkCallback(networkCallback)
         } catch (_: Exception) {
-            // Ignore unregister errors on OEM devices
         }
         networkCallbackRegistered = false
     }
@@ -115,6 +112,24 @@ class HybridQuestionEngine(
         stopMonitoring()
         listener = null
         executor.shutdownNow()
+    }
+
+    fun getTotalCachedCount(): Int = cacheStore.totalCount()
+
+    fun clearCache() {
+        cacheStore.clearAll()
+        refreshStaticState()
+    }
+
+    fun onSettingsChanged() {
+        retryAfterTimestampMs = 0L
+        offlineQuestionsSinceLastRetry = 0
+        refreshStaticState()
+        if (prefs.onlinePreferred && prefs.geminiApiKey.isNotBlank() && isNetworkAvailable()) {
+            if (cacheStore.count(activeLanguage, activeLevel.level) == 0) {
+                triggerSilentOnlineRecovery()
+            }
+        }
     }
 
     fun refreshStaticState() {
@@ -155,14 +170,12 @@ class HybridQuestionEngine(
         activeLanguage = language
         activeRodCount = rodCount
 
-        // 1. User manually forced Offline mode -> never call network
         if (!prefs.onlinePreferred) {
             updateState(EngineConnectionState.OFFLINE_FORCED)
             deliverQuestion(offlineGenerator.generate(level, abacusType, language, rodCount))
             return
         }
 
-        // 2. BYOK key not configured yet -> seamless offline
         val apiKey = prefs.geminiApiKey.trim()
         if (apiKey.isEmpty()) {
             updateState(EngineConnectionState.OFFLINE_NO_KEY)
@@ -170,7 +183,6 @@ class HybridQuestionEngine(
             return
         }
 
-        // 3. Check cached AI question batch first for instant 0ms response
         val cached = cacheStore.popNext(language, level.level)
         if (cached != null) {
             val remaining = cacheStore.count(language, level.level)
@@ -186,21 +198,18 @@ class HybridQuestionEngine(
             )
             deliverQuestion(taggedQuestion)
 
-            // Prefetch next batch silently when cache runs low
             if (remaining <= PREFETCH_THRESHOLD && isNetworkAvailable() && canRetryOnlineNow()) {
                 triggerSilentOnlineRecovery()
             }
             return
         }
 
-        // 4. Cache empty: if offline or in cooldown, serve offline immediately & schedule periodic online test
         val now = System.currentTimeMillis()
         if (!isNetworkAvailable() || now < retryAfterTimestampMs) {
             updateState(EngineConnectionState.OFFLINE_AUTO_FALLBACK)
             offlineQuestionsSinceLastRetry++
             deliverQuestion(offlineGenerator.generate(level, abacusType, language, rodCount))
 
-            // Even while in Offline fallback, test online periodically when network exists
             if (isNetworkAvailable() && offlineQuestionsSinceLastRetry >= RETRY_EVERY_N_OFFLINE) {
                 retryAfterTimestampMs = 0L
                 offlineQuestionsSinceLastRetry = 0
@@ -209,7 +218,6 @@ class HybridQuestionEngine(
             return
         }
 
-        // 5. Online Default fetch for fresh batch of 10 AI questions
         if (!isFetching.compareAndSet(false, true)) {
             deliverQuestion(offlineGenerator.generate(level, abacusType, language, rodCount))
             return

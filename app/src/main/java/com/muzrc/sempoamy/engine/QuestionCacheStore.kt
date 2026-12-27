@@ -37,6 +37,17 @@ class QuestionCacheStore(context: Context) {
     }
 
     @Synchronized
+    fun totalCount(): Int {
+        var total = 0
+        for (key in prefs.all.keys) {
+            if (key.startsWith("q_")) {
+                total += readBucket(key).size
+            }
+        }
+        return total
+    }
+
+    @Synchronized
     fun clearAll() {
         prefs.edit().clear().apply()
     }

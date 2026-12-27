@@ -30,8 +30,8 @@
     <string name="toast_status_online">Mod AI Online aktif (Gemini 3.5 Flash Lite).</string>
     <string name="toast_status_checking">Sedang menyambung ke AI Online…</string>
     <string name="toast_status_offline_auto">Mod Offline automatik. Sedang menguji sambungan AI Online semula…</string>
-    <string name="toast_status_no_key">Kunci API (BYOK) belum diisi — soalan Offline automatik digunakan.</string>
-    <string name="toast_status_forced_offline">Mod Offline dipilih secara manual.</string>
+    <string name="toast_status_no_key">Kunci API (BYOK) belum diisi — buka Zon Ibu Bapa dalam Tetapan untuk isi.</string>
+    <string name="toast_status_forced_offline">Mod Offline dipilih secara manual di Zon Ibu Bapa.</string>
 
     <string name="value_label">Nilai Semasa</string>
     <string name="value_zero_desc">Sifar — sentuh manik untuk mula mengira</string>
@@ -41,6 +41,12 @@
     <string name="btn_check">Semak</string>
     <string name="btn_next">Seterusnya</string>
     <string name="btn_start_quiz">Mula Kuiz</string>
+    <string name="btn_close">Tutup</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_show">Lihat</string>
+    <string name="btn_hide">Sorok</string>
+    <string name="btn_unlock">Buka Kunci</string>
 
     <!-- Place Value Labels (5 rods) -->
     <string name="place_ten_thousands">P.Ribu</string>
@@ -55,8 +61,11 @@
     <string name="place_word_tens">Puluh</string>
     <string name="place_word_ones">Sa</string>
 
-    <!-- Quick Settings Dialog -->
+    <!-- Quick Settings & Stats -->
     <string name="settings_title">Tetapan SempoaMY</string>
+    <string name="stat_today_label">Hari Ini</string>
+    <string name="stat_streak_label">Streak Hari</string>
+    <string name="stat_total_label">Jumlah Betul</string>
     <string name="settings_theme_label">Tema Paparan</string>
     <string name="settings_theme_dark">Cyber Sapphire (Gelap)</string>
     <string name="settings_theme_light">Soft Day (Cerah)</string>
@@ -64,9 +73,60 @@
     <string name="settings_rods_label">Bilangan Tiang Sempoa</string>
     <string name="settings_rods_4">4 Tiang (0 – 9,999)</string>
     <string name="settings_rods_5">5 Tiang (0 – 99,999)</string>
+    <string name="settings_sound_label">Bunyi Klik Manik &amp; Ganjaran</string>
     <string name="settings_haptic_label">Getaran Sentuhan Manik</string>
-    <string name="settings_phase_note">Fasa 2: Enjin Soalan Hibrid (AI Online BYOK + Offline Auto-Recovery) aktif. Tetapan Kunci API &amp; Ibu Bapa penuh akan ditambah pada Fasa 3.</string>
-    <string name="btn_close">Tutup</string>
+    <string name="btn_open_parent_zone">Zon Ibu Bapa &amp; AI (BYOK)</string>
+
+    <!-- Parent & BYOK AI Settings -->
+    <string name="parent_zone_title">Zon Ibu Bapa &amp; AI (BYOK)</string>
+    <string name="parent_zone_subtitle">Kunci API disimpan secara tempatan pada peranti sahaja.</string>
+    <string name="parent_online_switch_label">Soalan AI Online (Lalai / Default)</string>
+    <string name="parent_online_hint_on">Aktif: Guna Gemini AI apabila online dan auto-uji semula jika terputus.</string>
+    <string name="parent_online_hint_off">Dimatikan: Paksa mod Offline 100% tanpa panggil internet.</string>
+    <string name="parent_byok_title">Kunci Gemini API (BYOK)</string>
+    <string name="parent_byok_hint">Tampal AIza… kunci Gemini anda di sini</string>
+    <string name="btn_test_key">Uji Kunci</string>
+    <string name="btn_delete_key">Padam</string>
+    <string name="parent_key_saved_msg">Kunci API berjaya disimpan. Mod AI Online sedia digunakan.</string>
+    <string name="parent_key_cleared_msg">Kunci API dipadam. Aplikasi menggunakan penjana Offline automatik.</string>
+    <string name="parent_test_empty_key">Sila masukkan Kunci Gemini API terlebih dahulu.</string>
+    <string name="parent_test_running">Sedang menguji sambungan ke Gemini 3.5 Flash Lite…</string>
+    <string name="parent_test_success">Berjaya! Kunci API sah, disimpan &amp; sedia menjana soalan AI.</string>
+    <string name="parent_test_auth_error">Gagal: Kunci API tidak sah atau tiada kebenaran (HTTP 400/401/403).</string>
+    <string name="parent_test_rate_limit">Had kuota sementara dicapai (HTTP 429). Cuba sebentar lagi.</string>
+    <string name="parent_test_network_error">Gagal menyambung. Semak sambungan internet tablet anda.</string>
+
+    <string name="parent_cache_title">Cache Soalan AI</string>
+    <string name="parent_cache_count">Baki tersimpan: %1$d soalan</string>
+    <string name="btn_clear_cache">Kosongkan Cache</string>
+    <string name="parent_cache_cleared_toast">Cache soalan AI telah dikosongkan.</string>
+
+    <string name="parent_pin_title">Kunci PIN Ibu Bapa</string>
+    <string name="parent_pin_status_on">PIN 4-digit aktif (dilindungi)</string>
+    <string name="parent_pin_status_off">Tiada PIN ditetapkan</string>
+    <string name="btn_set_pin">Tetap PIN</string>
+    <string name="btn_change_pin">Tukar PIN</string>
+    <string name="btn_remove_pin">Buang</string>
+
+    <string name="btn_reset_progress">Reset Kemajuan Anak</string>
+    <string name="reset_progress_confirm_title">Reset Kemajuan?</string>
+    <string name="reset_progress_confirm_msg">Semua bintang, jumlah soalan betul, dan streak harian akan diset semula kepada 0.</string>
+    <string name="reset_progress_done_toast">Kemajuan bintang &amp; streak telah diset semula.</string>
+
+    <!-- PIN Dialog -->
+    <string name="pin_unlock_title">Masukkan PIN Ibu Bapa</string>
+    <string name="pin_unlock_subtitle">Taip 4 digit PIN untuk membuka Zon Ibu Bapa &amp; AI.</string>
+    <string name="pin_setup_title">Tetapkan PIN Ibu Bapa</string>
+    <string name="pin_change_title">Tukar PIN Ibu Bapa</string>
+    <string name="pin_setup_subtitle">Pilih 4 digit nombor untuk melindungi tetapan API &amp; kemajuan.</string>
+    <string name="pin_hint_enter">4 digit PIN</string>
+    <string name="pin_hint_confirm">Sahkan 4 digit PIN</string>
+    <string name="pin_error_format">Sila masukkan tepat 4 digit nombor.</string>
+    <string name="pin_error_mismatch">PIN pengesahan tidak sepadan.</string>
+    <string name="pin_error_wrong">PIN salah. Baki percubaan: %1$d.</string>
+    <string name="pin_error_locked">Terlalu banyak percubaan salah. Sila tunggu %1$d saat.</string>
+    <string name="pin_saved_toast">PIN Ibu Bapa berjaya disimpan.</string>
+    <string name="pin_removed_toast">PIN Ibu Bapa telah dibuang.</string>
 
     <string name="cd_toggle_theme">Tukar Tema</string>
     <string name="cd_open_settings">Buka Tetapan</string>
